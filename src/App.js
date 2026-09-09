@@ -6,6 +6,7 @@ import ProjectList from './routes/ProjectList';
 import Landing from './routes/Landing';
 import CraftHackathon from './routes/CraftHackathon';
 import WorkshopBoard from './routes/WorkshopBoard';
+import ProjectsUniverse from './routes/ProjectsUniverse';
 
 function App() {
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -30,6 +31,7 @@ function App() {
            <Route path='/craft-hackathon/board' element={<WorkshopBoard />} />
            <Route path='/craft/inspirations' element={<WorkshopBoard />} />
            <Route path='/craft-hackathon/inspirations' element={<WorkshopBoard />} />
+           <Route path='/projects' element={<ProjectsUniverse />} />
          </Routes>
       </div>
     );

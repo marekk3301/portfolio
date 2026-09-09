@@ -1,0 +1,225 @@
+[
+  {
+    "id": "acrylic-dice-tower",
+    "title": "Cyberpunk Dice Tower",
+    "one_liner": "A motorized cascading dice tower with laser-cut fluorescent acrylic baffles and addressable LED lighting.",
+    "cover": "galleries/animaton24/animaton24-1.jpg",
+    "gallery": [
+      "galleries/animaton24/animaton24-1.jpg",
+      "galleries/animaton24/animaton24-2.jpg",
+      "galleries/animaton24/animaton24-3.jpg"
+    ],
+    "links": {
+      "Build Log": "https://github.com/marekk3301",
+      "Schematics": "https://github.com/marekk3301"
+    },
+    "tags": {
+      "tools": [
+        "laser cutter/xtool s1/40W diode",
+        "3d printer/fdm/bambu lab p1s",
+        "soldering station/ts100"
+      ],
+      "materials": [
+        "plastic/acrylic/fluorescent orange",
+        "wood/plywood/3mm birch",
+        "electronics/leds/ws2812b"
+      ],
+      "tech": [
+        "hardware/embedded/esp32",
+        "software/firmware/c++"
+      ],
+      "people": ["Marek Kudła"],
+      "year": ["2026"]
+    }
+  },
+  {
+    "id": "tactile-midi-controller",
+    "title": "Cassette MIDI Deck",
+    "one_liner": "Upcycled vintage cassette player transformed into an analog-feel MIDI controller with mechanical faders and motorized tape spools.",
+    "cover": "galleries/musicjam19/musicjam19.jpg",
+    "gallery": [
+      "galleries/musicjam19/musicjam19.jpg",
+      "galleries/musicjam19/musicjam19-1.jpg",
+      "galleries/musicjam19/musicjam19-2.jpg"
+    ],
+    "links": {
+      "GitHub Repo": "https://github.com/marekk3301",
+      "Demo Video": "https://youtube.com"
+    },
+    "tags": {
+      "tools": [
+        "soldering station/pinecil",
+        "dremel multitool/dremel 4000",
+        "handtools/cutters"
+      ],
+      "materials": [
+        "electronics/microcontrollers/arduino pro micro",
+        "electronics/sensors/potentiometers",
+        "metals/aluminum bracket"
+      ],
+      "tech": [
+        "software/firmware/arduino c++",
+        "protocols/midi"
+      ],
+      "people": ["Marek Kudła", "Kinga"],
+      "year": ["2025"]
+    }
+  },
+  {
+    "id": "e-textile-cyber-jacket",
+    "title": "Glitchweave Bomber Jacket",
+    "one_liner": "Custom tailored bomber jacket with sewn conductive thread, capacitive touch cuff sleeves, and hidden neo-pixel back accents.",
+    "cover": "galleries/alexa20/alexa20-1.jpg",
+    "gallery": [
+      "galleries/alexa20/alexa20-1.jpg",
+      "galleries/alexa20/alexa20-2.jpg"
+    ],
+    "links": {
+      "Pattern Files": "https://github.com/marekk3301"
+    },
+    "tags": {
+      "tools": [
+        "sewing machine/singer heavy duty",
+        "vinyl cutter/cricut maker",
+        "soldering station/ts100"
+      ],
+      "materials": [
+        "textiles/ripstop nylon",
+        "textiles/conductive thread",
+        "plastic/heat transfer vinyl",
+        "electronics/leds/ws2812b"
+      ],
+      "tech": [
+        "hardware/embedded/rp2040"
+      ],
+      "people": ["Kinga", "Marek Kudła"],
+      "year": ["2026"]
+    }
+  },
+  {
+    "id": "sla-resin-artisan-keycaps",
+    "title": "Bio-Mechanical Artisan Keycaps",
+    "one_liner": "High-detail resin keycap collection modeled in Blender, 3D printed with tough resin, and hand-weathered with miniature washes.",
+    "cover": "galleries/animaton21/animaton21-1.jpg",
+    "gallery": [
+      "galleries/animaton21/animaton21-1.jpg",
+      "galleries/animaton21/animaton21-2.JPG"
+    ],
+    "links": {
+      "3D Files": "https://github.com/marekk3301"
+    },
+    "tags": {
+      "tools": [
+        "3d printer/sla resin/elegoo saturn",
+        "airbrush & paints/miniature acrylics",
+        "dremel multitool/dremel 4000"
+      ],
+      "materials": [
+        "resin/uv tough resin",
+        "paints/washes",
+        "paints/acrylic lacquer"
+      ],
+      "software": [
+        "3d modeling/blender",
+        "slicing/chitubox"
+      ],
+      "people": ["Marek Kudła"],
+      "year": ["2025"]
+    }
+  },
+  {
+    "id": "crt-vector-synthesizer",
+    "title": "CRT Vector Audio Visualizer",
+    "one_liner": "Audio-reactive vector oscilloscope utilizing hacked deflection coils from an old 9-inch CRT monitor to visualize live music.",
+    "cover": "galleries/musicjam20/musicjam20.jpg",
+    "gallery": [
+      "galleries/musicjam20/musicjam20.jpg",
+      "galleries/musicjam20/musicjam20-1.png"
+    ],
+    "links": {
+      "Documentation": "https://github.com/marekk3301",
+      "Live Clip": "https://youtube.com"
+    },
+    "tags": {
+      "tools": [
+        "soldering station/ts100",
+        "power tools/drill",
+        "handtools/oscilloscope"
+      ],
+      "materials": [
+        "electronics/crt television/9-inch tube",
+        "electronics/amplifiers/audio amp",
+        "wood/plywood/12mm birch"
+      ],
+      "tech": [
+        "hardware/analog circuits",
+        "audio/signal processing"
+      ],
+      "people": ["Marek Kudła"],
+      "year": ["2024"]
+    }
+  },
+  {
+    "id": "void-drifter-game",
+    "title": "Void Drifter: Vector Odyssey",
+    "one_liner": "Fast-paced retro-arcade physics shooter built with custom vector shaders, procedurally generated celestial hazards, and chip-tune audio.",
+    "cover": "galleries/gamejam23/gamejam23.jpg",
+    "gallery": [
+      "galleries/gamejam23/gamejam23.jpg",
+      "galleries/gamejam23/gamejam23-1.png"
+    ],
+    "links": {
+      "Play on Itch.io": "https://itch.io",
+      "GitHub Repo": "https://github.com/marekk3301"
+    },
+    "tags": {
+      "tools": [
+        "computers/macbook m1",
+        "computers/mechanical keyboard"
+      ],
+      "software": [
+        "game engines/godot 4",
+        "shaders/glsl",
+        "audio/reaper"
+      ],
+      "tech": [
+        "languages/gdscript",
+        "graphics/vector render"
+      ],
+      "people": ["Marek Kudła"],
+      "year": ["2025"]
+    }
+  },
+  {
+    "id": "co2-acrylic-signage",
+    "title": "Edge-Lit Cyberpunk Sign",
+    "one_liner": "Dual-layer laser engraved edge-lit signage cut with a K40 CO2 laser, combining frosted acrylic with walnut hardwood framing.",
+    "cover": "galleries/bitehack24/bitehack24-1.jpg",
+    "gallery": [
+      "galleries/bitehack24/bitehack24-1.jpg",
+      "galleries/bitehack24/bitehack24-2.jpg"
+    ],
+    "links": {
+      "Design Files": "https://github.com/marekk3301"
+    },
+    "tags": {
+      "tools": [
+        "laser cutter/k40 co2 laser",
+        "soldering station/ts100",
+        "handtools/sandpaper"
+      ],
+      "materials": [
+        "plastic/acrylic/clear cast",
+        "wood/hardwood/walnut",
+        "electronics/leds/cob strip"
+      ],
+      "software": [
+        "vector design/inkscape",
+        "cam/lightburn"
+      ],
+      "people": ["Marek Kudła", "Kinga"],
+      "year": ["2026"]
+    }
+  }
+]
+
