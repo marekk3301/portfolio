@@ -1,114 +1,251 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 
-// Compute pairwise tag similarity to find natural project cousins
-const calculateProjectSimilarity = (p1, p2) => {
-  if (!p1.tags || !p2.tags) return 0;
-
-  let score = 0;
-  // Tools match (highest weight)
-  const p1Tools = (p1.tags.tools || []).map((t) => t.toLowerCase());
-  const p2Tools = (p2.tags.tools || []).map((t) => t.toLowerCase());
-  p1Tools.forEach((t1) => {
-    p2Tools.forEach((t2) => {
-      if (t1 === t2) score += 4;
-      else if (t1.split('/')[0] === t2.split('/')[0]) score += 2.5; // Shared discipline (e.g. laser cutter)
-    });
-  });
-
-  // Materials match
-  const p1Mat = (p1.tags.materials || []).map((m) => m.toLowerCase());
-  const p2Mat = (p2.tags.materials || []).map((m) => m.toLowerCase());
-  p1Mat.forEach((m1) => {
-    p2Mat.forEach((m2) => {
-      if (m1 === m2) score += 2;
-      else if (m1.split('/')[0] === m2.split('/')[0]) score += 1;
-    });
-  });
-
-  // Software & Tech match
-  const p1Tech = [...(p1.tags.tech || []), ...(p1.tags.software || [])].map((s) => s.toLowerCase());
-  const p2Tech = [...(p2.tags.tech || []), ...(p2.tags.software || [])].map((s) => s.toLowerCase());
-  p1Tech.forEach((s1) => {
-    p2Tech.forEach((s2) => {
-      if (s1 === s2) score += 1.5;
-    });
-  });
-
-  return score;
+// Configuration for discipline suns
+const SUN_CONFIG = {
+  'laser cutter': { key: 'laser cutter', label: 'LASER CUTTING', color: '#ee6b25', short: 'LASER', filterQuery: 'laser cutter' },
+  '3d printer': { key: '3d printer', label: '3D PRINTING', color: '#2265cb', short: '3D PRINT', filterQuery: '3d printer' },
+  'soldering station': { key: 'soldering station', label: 'ELECTRONICS', color: '#f59e0b', short: 'CIRCUITS', filterQuery: 'soldering station' },
+  'sewing machine': { key: 'sewing machine', label: 'TEXTILE & SEWING', color: '#b066fe', short: 'TEXTILES', filterQuery: 'sewing machine' },
+  'vinyl cutter': { key: 'vinyl cutter', label: 'TEXTILE & SEWING', color: '#b066fe', short: 'TEXTILES', filterQuery: 'vinyl cutter' },
+  'dremel multitool': { key: 'dremel multitool', label: 'WORKSHOP & CRAFT', color: '#10b981', short: 'WORKSHOP', filterQuery: 'dremel multitool' },
+  'handtools': { key: 'handtools', label: 'WORKSHOP & CRAFT', color: '#10b981', short: 'WORKSHOP', filterQuery: 'handtools' },
+  'power tools': { key: 'power tools', label: 'WORKSHOP & CRAFT', color: '#10b981', short: 'WORKSHOP', filterQuery: 'power tools' },
+  'airbrush & paints': { key: 'airbrush & paints', label: 'WORKSHOP & CRAFT', color: '#10b981', short: 'WORKSHOP', filterQuery: 'airbrush & paints' },
+  'computers': { key: 'computers', label: 'CODE & GAME DEV', color: '#20b2aa', short: 'CODE / GAME', filterQuery: 'computers' },
+  'software': { key: 'software', label: 'CODE & GAME DEV', color: '#20b2aa', short: 'CODE / GAME', filterQuery: 'software' }
 };
 
-export const buildConstellationGraph = (projects) => {
+const getSunForTool = (rawTool) => {
+  const lower = rawTool.toLowerCase();
+  for (const [k, cfg] of Object.entries(SUN_CONFIG)) {
+    if (lower.includes(k)) return cfg;
+  }
+  const root = rawTool.split('/')[0].trim();
+  return {
+    key: root,
+    label: root.toUpperCase(),
+    color: '#ee6b25',
+    short: root.substring(0, 7).toUpperCase(),
+    filterQuery: root
+  };
+};
+
+const ORDERED_SUN_KEYS = [
+  'LASER CUTTING',
+  '3D PRINTING',
+  'WORKSHOP & CRAFT',
+  'ELECTRONICS',
+  'TEXTILE & SEWING',
+  'CODE & GAME DEV'
+];
+
+export const buildDisciplineSunsGraph = (projects) => {
   const nodes = [];
   const links = [];
-  const nodeMap = new Map();
+  const sunMap = new Map();
 
-  // 1. Create Project Nodes ONLY (no text tag clutter on canvas)
-  projects.forEach((proj, idx) => {
-    const angle = (idx / Math.max(1, projects.length)) * Math.PI * 2;
-    const distance = 160 + (idx % 2) * 40;
+  // 1. Position Suns around perimeter
+  const perimeter = 420;
+  ORDERED_SUN_KEYS.forEach((label, idx) => {
+    const angle = (idx / ORDERED_SUN_KEYS.length) * Math.PI * 2 - Math.PI / 2;
+    let matchedCfg = { color: '#ee6b25', short: 'TOOL', filterQuery: label.toLowerCase() };
+    for (const cfg of Object.values(SUN_CONFIG)) {
+      if (cfg.label === label) {
+        matchedCfg = cfg;
+        break;
+      }
+    }
 
-    const node = {
+    const sunNode = {
+      id: 'sun_' + label.replace(/\s+/g, '_').toLowerCase(),
+      type: 'sun',
+      label,
+      short: matchedCfg.short,
+      color: matchedCfg.color,
+      filterQuery: matchedCfg.filterQuery,
+      radius: 36,
+      mass: 4.5,
+      x: Math.cos(angle) * perimeter,
+      y: Math.sin(angle) * perimeter,
+      vx: 0,
+      vy: 0,
+      degree: 0,
+      // Visual interpolation states
+      alpha: 1.0,
+      scale: 1.0,
+      blur: 0.0
+    };
+    sunMap.set(label, sunNode);
+    nodes.push(sunNode);
+  });
+
+  const siblingCount = new Map();
+
+  // 2. Create Project Nodes with Tool-Order Weighting
+  projects.forEach((proj) => {
+    const rawTools = proj.tags?.tools || proj.tags?.software || [];
+    const projectSuns = [];
+    const seenSunLabels = new Set();
+
+    rawTools.forEach((t) => {
+      const cfg = getSunForTool(t);
+      if (!seenSunLabels.has(cfg.label) && sunMap.has(cfg.label)) {
+        seenSunLabels.add(cfg.label);
+        projectSuns.push(sunMap.get(cfg.label));
+      }
+    });
+
+    const primarySun = projectSuns[0] || null;
+    const secondarySun = projectSuns[1] || null;
+
+    let initX = 0;
+    let initY = 0;
+
+    if (primarySun && secondarySun) {
+      const pairKey = [primarySun.id, secondarySun.id].sort().join('::');
+      const sibIdx = siblingCount.get(pairKey) || 0;
+      siblingCount.set(pairKey, sibIdx + 1);
+
+      initX = primarySun.x * 0.65 + secondarySun.x * 0.35;
+      initY = primarySun.y * 0.65 + secondarySun.y * 0.35;
+
+      const dx = secondarySun.x - primarySun.x;
+      const dy = secondarySun.y - primarySun.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const offset = (sibIdx === 0 ? -1 : 1) * 55;
+      initX += (-dy / len) * offset;
+      initY += (dx / len) * offset;
+    } else if (primarySun) {
+      const key = primarySun.id;
+      const sibIdx = siblingCount.get(key) || 0;
+      siblingCount.set(key, sibIdx + 1);
+
+      const dirX = -primarySun.x / Math.hypot(primarySun.x, primarySun.y);
+      const dirY = -primarySun.y / Math.hypot(primarySun.x, primarySun.y);
+      const perpX = -dirY;
+      const perpY = dirX;
+      initX = primarySun.x + dirX * 140 + perpX * ((sibIdx - 0.5) * 50);
+      initY = primarySun.y + dirY * 140 + perpY * ((sibIdx - 0.5) * 50);
+    }
+
+    const projNode = {
       id: proj.id,
+      type: 'project',
       label: proj.title,
       oneLiner: proj.one_liner,
       projectData: proj,
-      radius: 44, // Generous, crisp circular cover badge
+      radius: 40,
+      mass: 1.0,
       cover: proj.cover,
-      x: Math.cos(angle) * distance,
-      y: Math.sin(angle) * distance,
+      x: initX,
+      y: initY,
       vx: 0,
       vy: 0,
-      degree: 0
+      degree: (primarySun ? 1 : 0) + (secondarySun ? 1 : 0),
+      // Visual interpolation states
+      alpha: 1.0,
+      scale: 1.0,
+      blur: 0.0
     };
-    nodeMap.set(proj.id, node);
-    nodes.push(node);
+    nodes.push(projNode);
+
+    if (primarySun) {
+      links.push({
+        key: projNode.id + '<->' + primarySun.id,
+        source: projNode,
+        target: primarySun,
+        distance: 135,
+        k: 0.045,
+        color: primarySun.color,
+        isPrimary: true,
+        alpha: 0.35,
+        width: 1.4
+      });
+      primarySun.degree++;
+    }
+
+    if (secondarySun) {
+      links.push({
+        key: projNode.id + '<->' + secondarySun.id,
+        source: projNode,
+        target: secondarySun,
+        distance: 195,
+        k: 0.016,
+        color: secondarySun.color,
+        isPrimary: false,
+        alpha: 0.2,
+        width: 0.9
+      });
+      secondarySun.degree++;
+    }
   });
 
-  // 2. Build Curated Constellation Links (Nearest 1-2 cousins only)
-  const candidateLinks = [];
-  for (let i = 0; i < projects.length; i++) {
-    for (let j = i + 1; j < projects.length; j++) {
-      const p1 = projects[i];
-      const p2 = projects[j];
-      const sim = calculateProjectSimilarity(p1, p2);
-      if (sim > 1.5) {
-        candidateLinks.push({
-          sourceId: p1.id,
-          targetId: p2.id,
-          score: sim
-        });
+  // 3. Pre-Simulation Warmup (200 Ticks)
+  for (let tick = 0; tick < 200; tick++) {
+    for (let i = 0; i < nodes.length; i++) {
+      const n1 = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const n2 = nodes[j];
+        const dx = n2.x - n1.x;
+        const dy = n2.y - n1.y;
+        const distSq = dx * dx + dy * dy + 100;
+        const dist = Math.sqrt(distSq);
+
+        let repPower = 3000;
+        if (n1.type === 'sun' && n2.type === 'sun') repPower = 14000;
+        else if (n1.type === 'sun' || n2.type === 'sun') repPower = 4500;
+
+        if (dist < 500) {
+          const force = repPower / distSq;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          n1.vx -= fx / n1.mass;
+          n1.vy -= fy / n1.mass;
+          n2.vx += fx / n2.mass;
+          n2.vy += fy / n2.mass;
+        }
+
+        const minDist = n1.radius + n2.radius + (n1.type === 'sun' || n2.type === 'sun' ? 32 : 20);
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.25;
+          const ox = (dx / dist) * overlap;
+          const oy = (dy / dist) * overlap;
+          n1.x -= ox / n1.mass;
+          n1.y -= oy / n1.mass;
+          n2.x += ox / n2.mass;
+          n2.y += oy / n2.mass;
+        }
       }
+    }
+
+    for (let i = 0; i < links.length; i++) {
+      const l = links[i];
+      const dx = l.target.x - l.source.x;
+      const dy = l.target.y - l.source.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const force = (dist - l.distance) * l.k;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+      l.source.vx += fx / l.source.mass;
+      l.source.vy += fy / l.source.mass;
+      l.target.vx -= fx / l.target.mass;
+      l.target.vy -= fy / l.target.mass;
+    }
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.vx -= n.x * 0.0005;
+      n.vy -= n.y * 0.0005;
+      n.vx *= 0.88;
+      n.vy *= 0.88;
+      n.x += n.vx;
+      n.y += n.vy;
     }
   }
 
-  // Sort candidate links by similarity score descending
-  candidateLinks.sort((a, b) => b.score - a.score);
-
-  const degreeCount = new Map();
-  nodes.forEach((n) => degreeCount.set(n.id, 0));
-
-  candidateLinks.forEach((cand) => {
-    const deg1 = degreeCount.get(cand.sourceId) || 0;
-    const deg2 = degreeCount.get(cand.targetId) || 0;
-
-    if (deg1 < 2 && deg2 < 2) {
-      const source = nodeMap.get(cand.sourceId);
-      const target = nodeMap.get(cand.targetId);
-      if (source && target) {
-        links.push({
-          key: cand.sourceId + '<->' + cand.targetId,
-          source,
-          target,
-          distance: 190,
-          k: 0.02,
-          score: cand.score
-        });
-        degreeCount.set(cand.sourceId, deg1 + 1);
-        degreeCount.set(cand.targetId, deg2 + 1);
-        source.degree++;
-        target.degree++;
-      }
-    }
+  nodes.forEach((n) => {
+    n.vx = 0;
+    n.vy = 0;
   });
 
   return { nodes, links };
@@ -120,7 +257,8 @@ const ProjectCanvasGraph = ({
   activeFilters,
   searchQuery,
   matchedProjectIds,
-  onSelectProject
+  onSelectProject,
+  onToggleFilter
 }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
@@ -132,34 +270,27 @@ const ProjectCanvasGraph = ({
     images: new Map(),
     panX: 0,
     panY: 0,
-    zoom: 1.0,
+    zoom: 0.86,
     isDraggingCanvas: false,
     dragNode: null,
     hoverNode: null,
     lastPointerX: 0,
     lastPointerY: 0,
     dragStartPos: { x: 0, y: 0 },
-    hasMovedSignificantly: false,
-    needsRender: true,
-    settleTicks: 0
+    hasMovedSignificantly: false
   });
 
-  // Rebuild graph when projects change
   useEffect(() => {
-    const { nodes, links } = buildConstellationGraph(projects);
+    const { nodes, links } = buildDisciplineSunsGraph(projects);
     simRef.current.nodes = nodes;
     simRef.current.links = links;
-    simRef.current.settleTicks = 0;
-    simRef.current.needsRender = true;
 
-    // Preload cover images
     projects.forEach((proj) => {
       if (proj.cover && !simRef.current.images.has(proj.cover)) {
         const img = new Image();
         img.src = process.env.PUBLIC_URL + '/' + proj.cover;
         img.onload = () => {
           simRef.current.images.set(proj.cover, img);
-          simRef.current.needsRender = true;
         };
       }
     });
@@ -196,15 +327,13 @@ const ProjectCanvasGraph = ({
       canvas.style.width = width + 'px';
       canvas.style.height = height + 'px';
       ctx.scale(dpr, dpr);
-      simRef.current.needsRender = true;
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    const REPULSION = 2600;
-    const GRAVITY_K = 0.0007;
     const DAMPING = 0.88;
+    const CENTER_GRAVITY = 0.0005;
 
     const renderLoop = () => {
       const sim = simRef.current;
@@ -216,7 +345,7 @@ const ProjectCanvasGraph = ({
 
       const hasFilters = (activeFilters && activeFilters.length > 0) || (searchQuery && searchQuery.trim().length > 0);
 
-      // Highlight neighbors on hover
+      // Highlight active neighborhood on hover
       const highlightIds = new Set();
       if (hoverNode) {
         highlightIds.add(hoverNode.id);
@@ -226,81 +355,93 @@ const ProjectCanvasGraph = ({
         });
       }
 
-      // Physics step
-
-      // 1. Repulsion
+      // 1. Physics: Repulsion
       for (let i = 0; i < nodes.length; i++) {
         const n1 = nodes[i];
+        if (n1.alpha < 0.05) continue; // Hidden nodes don't repulse
+
         for (let j = i + 1; j < nodes.length; j++) {
           const n2 = nodes[j];
+          if (n2.alpha < 0.05) continue;
+
           const dx = n2.x - n1.x;
           const dy = n2.y - n1.y;
           const distSq = dx * dx + dy * dy + 100;
           const dist = Math.sqrt(distSq);
 
-          if (dist < 420) {
-            const force = REPULSION / distSq;
+          let repPower = 3000;
+          if (n1.type === 'sun' && n2.type === 'sun') repPower = 14000;
+          else if (n1.type === 'sun' || n2.type === 'sun') repPower = 4500;
+
+          if (dist < 500) {
+            const force = (repPower / distSq) * n1.alpha * n2.alpha;
             const fx = (dx / dist) * force;
             const fy = (dy / dist) * force;
 
             if (n1 !== sim.dragNode) {
-              n1.vx -= fx;
-              n1.vy -= fy;
+              const m1 = n1.mass || 1;
+              n1.vx -= fx / m1;
+              n1.vy -= fy / m1;
             }
             if (n2 !== sim.dragNode) {
-              n2.vx += fx;
-              n2.vy += fy;
+              const m2 = n2.mass || 1;
+              n2.vx += fx / m2;
+              n2.vy += fy / m2;
             }
           }
 
-          // Soft collision buffer
-          const minDist = n1.radius + n2.radius + 24;
+          const minDist = n1.radius + n2.radius + (n1.type === 'sun' || n2.type === 'sun' ? 32 : 20);
           if (dist < minDist) {
             const overlap = (minDist - dist) * 0.25;
             const ox = (dx / dist) * overlap;
             const oy = (dy / dist) * overlap;
             if (n1 !== sim.dragNode) {
-              n1.x -= ox;
-              n1.y -= oy;
+              const m1 = n1.mass || 1;
+              n1.x -= ox / m1;
+              n1.y -= oy / m1;
             }
             if (n2 !== sim.dragNode) {
-              n2.x += ox;
-              n2.y += oy;
+              const m2 = n2.mass || 1;
+              n2.x += ox / m2;
+              n2.y += oy / m2;
             }
           }
         }
       }
 
-      // 2. Springs
+      // 2. Physics: Springs
       for (let i = 0; i < links.length; i++) {
         const link = links[i];
         const s = link.source;
         const t = link.target;
+        if (s.alpha < 0.05 || t.alpha < 0.05) continue;
 
         const dx = t.x - s.x;
         const dy = t.y - s.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         const displacement = dist - link.distance;
-        const force = displacement * link.k;
+        const force = displacement * link.k * Math.min(s.alpha, t.alpha);
         const fx = (dx / dist) * force;
         const fy = (dy / dist) * force;
 
         if (s !== sim.dragNode) {
-          s.vx += fx;
-          s.vy += fy;
+          const ms = s.mass || 1;
+          s.vx += fx / ms;
+          s.vy += fy / ms;
         }
         if (t !== sim.dragNode) {
-          t.vx -= fx;
-          t.vy -= fy;
+          const mt = t.mass || 1;
+          t.vx -= fx / mt;
+          t.vy -= fy / mt;
         }
       }
 
-      // 3. Center gravity & integration
+      // 3. Integration & Center Tether
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (n !== sim.dragNode) {
-          n.vx -= n.x * GRAVITY_K;
-          n.vy -= n.y * GRAVITY_K;
+          n.vx -= n.x * CENTER_GRAVITY;
+          n.vy -= n.y * CENTER_GRAVITY;
 
           n.vx *= DAMPING;
           n.vy *= DAMPING;
@@ -316,115 +457,243 @@ const ProjectCanvasGraph = ({
         }
       }
 
-      // 4. Render Frame
+      // 4. Update Smooth Visual Transitions (Lerp Alpha, Scale & Depth-of-Field Blur)
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const isHovered = hoverNode && hoverNode.id === n.id;
+        const isConnected = highlightIds.has(n.id);
+
+        let isMatch = true;
+        if (hasFilters) {
+          if (n.type === 'project') {
+            isMatch = matchedProjectIds && matchedProjectIds.has(n.id);
+          } else if (n.type === 'sun') {
+            isMatch = (activeFilters && activeFilters.some((f) => n.filterQuery.toLowerCase().includes(f.toLowerCase()))) ||
+                      (links.some((l) => l.target.id === n.id && matchedProjectIds.has(l.source.id)));
+          }
+        }
+
+        let targetAlpha = 1.0;
+        let targetScale = 1.0;
+        let targetBlur = 0.0;
+
+        if (hasFilters && !isMatch) {
+          // Hide filtered ones smoothly!
+          targetAlpha = 0.0;
+          targetScale = 0.7;
+          targetBlur = 6.0;
+        } else if (hoverNode) {
+          if (isHovered) {
+            targetAlpha = 1.0;
+            targetScale = n.type === 'sun' ? 1.15 : 1.12;
+            targetBlur = 0.0;
+          } else if (isConnected) {
+            targetAlpha = 1.0;
+            targetScale = 1.04;
+            targetBlur = 0.0;
+          } else {
+            // Inactive (not hovered / not connected) -> Smoothly blur and dim!
+            targetAlpha = 0.20;
+            targetScale = 0.94;
+            targetBlur = 3.5;
+          }
+        } else {
+          // Normal idle state
+          targetAlpha = 1.0;
+          targetScale = 1.0;
+          targetBlur = 0.0;
+        }
+
+        // Smooth Exponential Lerp (~120ms transition at 60fps)
+        const LERP_FACTOR = 0.14;
+        n.alpha += (targetAlpha - n.alpha) * LERP_FACTOR;
+        n.scale += (targetScale - n.scale) * LERP_FACTOR;
+        n.blur += (targetBlur - n.blur) * LERP_FACTOR;
+      }
+
+      // Update Smooth Link Transitions
+      for (let i = 0; i < links.length; i++) {
+        const l = links[i];
+        const s = l.source;
+        const t = l.target;
+        const isHoverConnected = hoverNode && (s.id === hoverNode.id || t.id === hoverNode.id);
+        const sMatch = !hasFilters || (matchedProjectIds && matchedProjectIds.has(s.id));
+
+        let targetAlpha = l.isPrimary ? 0.35 : 0.20;
+        let targetWidth = l.isPrimary ? 1.4 : 0.9;
+
+        if (hasFilters && !sMatch) {
+          targetAlpha = 0.0;
+          targetWidth = 0.5;
+        } else if (hoverNode) {
+          if (isHoverConnected) {
+            targetAlpha = 1.0;
+            targetWidth = l.isPrimary ? 2.8 : 2.0;
+          } else {
+            targetAlpha = 0.02;
+            targetWidth = 0.5;
+          }
+        }
+
+        const LERP_FACTOR = 0.14;
+        l.alpha += (targetAlpha - l.alpha) * LERP_FACTOR;
+        l.width += (targetWidth - l.width) * LERP_FACTOR;
+      }
+
+      // 5. Render Frame
       ctx.save();
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
       ctx.translate(canvasWidth / 2 + sim.panX, canvasHeight / 2 + sim.panY);
       ctx.scale(sim.zoom, sim.zoom);
 
-      // 4a. Draw Gossamer Constellation Links
+      // 5a. Draw Elastic Tool Beams
       for (let i = 0; i < links.length; i++) {
         const link = links[i];
-        const s = link.source;
-        const t = link.target;
-        const isHoverConnected = hoverNode && (s.id === hoverNode.id || t.id === hoverNode.id);
-        const sMatch = !hasFilters || (matchedProjectIds && matchedProjectIds.has(s.id));
-        const tMatch = !hasFilters || (matchedProjectIds && matchedProjectIds.has(t.id));
-        const isDimmed = (hoverNode && !isHoverConnected) || (hasFilters && (!sMatch || !tMatch));
+        if (link.alpha < 0.01) continue;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, link.alpha));
+        ctx.strokeStyle = link.color || '#ee6b25';
+        ctx.lineWidth = link.width;
 
         ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(t.x, t.y);
-
-        if (isHoverConnected) {
-          ctx.strokeStyle = 'rgba(238, 107, 37, 0.85)';
-          ctx.lineWidth = 2.2;
-        } else if (isDimmed) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
-          ctx.lineWidth = 0.6;
-        } else {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 1.0;
-        }
+        ctx.moveTo(link.source.x, link.source.y);
+        ctx.lineTo(link.target.x, link.target.y);
         ctx.stroke();
+        ctx.restore();
       }
 
-      // 4b. Draw Project Nodes
+      // 5b. Draw Nodes: Suns & Projects with Depth-of-Field Blur
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
+        if (n.alpha < 0.01) continue; // Completely hidden
+
         const isHovered = hoverNode && hoverNode.id === n.id;
-        const isConnected = highlightIds.has(n.id);
-        const isSelected = selectedProject && selectedProject.id === n.id;
-        const isMatch = !hasFilters || (matchedProjectIds && matchedProjectIds.has(n.id));
-        const isFilteredOut = hasFilters && !isMatch;
-        const isDimmed = (hoverNode && !isConnected) || isFilteredOut;
+        const radius = n.radius * n.scale;
 
-        ctx.globalAlpha = isDimmed ? 0.15 : 1.0;
-
-        const radius = isHovered ? n.radius * 1.08 : n.radius;
-
-        // Circular Image Mask
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
-        ctx.clip();
+        ctx.globalAlpha = Math.max(0, Math.min(1, n.alpha));
 
-        const img = n.cover ? sim.images.get(n.cover) : null;
-        if (img && img.complete && img.naturalWidth > 0) {
-          ctx.drawImage(img, n.x - radius, n.y - radius, radius * 2, radius * 2);
+        // Depth of Field Blur on Inactive Nodes
+        if (n.blur > 0.3) {
+          ctx.filter = 'blur(' + n.blur.toFixed(1) + 'px)';
         } else {
-          ctx.fillStyle = '#161616';
-          ctx.fillRect(n.x - radius, n.y - radius, radius * 2, radius * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '600 16px "Outfit", sans-serif';
+          ctx.filter = 'none';
+        }
+
+        if (n.type === 'sun') {
+          // --- DISCIPLINE SUN NODE ---
+          // Outer glowing corona
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius + 10, 0, Math.PI * 2);
+          ctx.fillStyle = n.color + '18';
+          ctx.fill();
+
+          // Sun Core
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#080808';
+          ctx.fill();
+
+          ctx.strokeStyle = isHovered ? '#ffffff' : n.color;
+          ctx.lineWidth = isHovered ? 2.8 : 2.0;
+          ctx.stroke();
+
+          // Discipline Glyph
+          ctx.font = '700 10px monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(n.label.charAt(0).toUpperCase(), n.x, n.y);
-        }
-        ctx.restore();
+          ctx.fillStyle = isHovered ? '#ffffff' : n.color;
+          ctx.fillText(n.short, n.x, n.y);
 
-        // Border Halo / Ring
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
-        if (isSelected) {
-          ctx.strokeStyle = '#ee6b25';
-          ctx.lineWidth = 3.2;
-        } else if (isHovered) {
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2.4;
-        } else if (hasFilters && isMatch) {
-          ctx.strokeStyle = '#ee6b25';
-          ctx.lineWidth = 2.0;
+          // Sun Label Pill Underneath
+          ctx.font = '600 11px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+
+          const labelText = '[ ' + n.label + ' ]';
+          const textMetrics = ctx.measureText(labelText);
+          const pillW = textMetrics.width + 14;
+          const pillH = 18;
+          const pillX = n.x - pillW / 2;
+          const pillY = n.y + radius + 7;
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, 3);
+          ctx.fill();
+
+          ctx.strokeStyle = isHovered ? n.color : 'rgba(255, 255, 255, 0.2)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.fillStyle = isHovered ? '#ffffff' : 'rgba(232, 234, 237, 0.9)';
+          ctx.fillText(labelText, n.x, pillY + 3);
+
         } else {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-          ctx.lineWidth = 1.4;
+          // --- PROJECT PLANET NODE ---
+          const isSelected = selectedProject && selectedProject.id === n.id;
+
+          // Circular Cover Image Mask
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          ctx.clip();
+
+          const img = n.cover ? sim.images.get(n.cover) : null;
+          if (img && img.complete && img.naturalWidth > 0) {
+            ctx.drawImage(img, n.x - radius, n.y - radius, radius * 2, radius * 2);
+          } else {
+            ctx.fillStyle = '#161616';
+            ctx.fillRect(n.x - radius, n.y - radius, radius * 2, radius * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '600 16px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(n.label.charAt(0).toUpperCase(), n.x, n.y);
+          }
+          ctx.restore();
+
+          // Border Ring
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+          if (isSelected) {
+            ctx.strokeStyle = '#ee6b25';
+            ctx.lineWidth = 3.2;
+          } else if (isHovered) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.4;
+          } else {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 1.4;
+          }
+          ctx.stroke();
+
+          // Project Title Pill
+          ctx.font = '500 13px "Outfit", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+
+          const textMetrics = ctx.measureText(n.label);
+          const pillW = textMetrics.width + 16;
+          const pillH = 22;
+          const pillX = n.x - pillW / 2;
+          const pillY = n.y + radius + 8;
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+          ctx.fill();
+
+          ctx.strokeStyle = isHovered || isSelected ? 'rgba(238, 107, 37, 0.6)' : 'rgba(255, 255, 255, 0.15)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+
+          ctx.fillStyle = isHovered || isSelected ? '#ffffff' : '#e0e0e0';
+          ctx.fillText(n.label, n.x, pillY + 4);
         }
-        ctx.stroke();
 
-        // Title Pill
-        ctx.font = '500 13px "Outfit", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-
-        const textMetrics = ctx.measureText(n.label);
-        const pillW = textMetrics.width + 16;
-        const pillH = 22;
-        const pillX = n.x - pillW / 2;
-        const pillY = n.y + radius + 8;
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
-        ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 4);
-        ctx.fill();
-
-        ctx.strokeStyle = isHovered || isSelected ? 'rgba(238, 107, 37, 0.6)' : 'rgba(255, 255, 255, 0.15)';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-
-        ctx.fillStyle = isHovered || isSelected ? '#ffffff' : '#e0e0e0';
-        ctx.fillText(n.label, n.x, pillY + 4);
-
-        ctx.globalAlpha = 1.0;
+        ctx.restore();
       }
 
       ctx.restore();
@@ -452,6 +721,7 @@ const ProjectCanvasGraph = ({
     let hitNode = null;
     for (let i = sim.nodes.length - 1; i >= 0; i--) {
       const n = sim.nodes[i];
+      if (n.alpha < 0.2) continue; // Skip hidden/faded nodes
       const dx = n.x - x;
       const dy = n.y - y;
       if (Math.sqrt(dx * dx + dy * dy) <= n.radius + 6) {
@@ -490,6 +760,7 @@ const ProjectCanvasGraph = ({
       let hit = null;
       for (let i = sim.nodes.length - 1; i >= 0; i--) {
         const n = sim.nodes[i];
+        if (n.alpha < 0.2) continue; // Cannot hover hidden nodes
         const dist = Math.sqrt((n.x - x) ** 2 + (n.y - y) ** 2);
         if (dist <= n.radius + 6) {
           hit = n;
@@ -509,8 +780,10 @@ const ProjectCanvasGraph = ({
   const handlePointerUp = () => {
     const sim = simRef.current;
     if (!sim.hasMovedSignificantly && sim.dragNode) {
-      if (onSelectProject) {
+      if (sim.dragNode.type === 'project' && onSelectProject) {
         onSelectProject(sim.dragNode.projectData);
+      } else if (sim.dragNode.type === 'sun' && onToggleFilter) {
+        onToggleFilter(sim.dragNode.filterQuery);
       }
     }
 
@@ -536,7 +809,7 @@ const ProjectCanvasGraph = ({
   const handleResetView = () => {
     simRef.current.panX = 0;
     simRef.current.panY = 0;
-    simRef.current.zoom = 1.0;
+    simRef.current.zoom = 0.86;
   };
 
   return (
@@ -555,7 +828,7 @@ const ProjectCanvasGraph = ({
           [ RECENTER ]
         </button>
         <div className="graph-zoom-indicator">
-          <span>DRAG TO PAN / TOSS // SCROLL TO ZOOM</span>
+          <span>CLICK SUN TO FILTER // CLICK PROJECT FOR DETAILS</span>
         </div>
       </div>
     </div>
