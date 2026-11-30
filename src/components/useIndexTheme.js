@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
 
-// Dark / light / auto theme shared by the index-style pages (Landing, Odyssey).
-// Stored per browser; "auto" follows the system setting.
+// Dark / light theme shared by the index-style pages (Landing, Odyssey, hackathons).
+// Stored per browser; dark is the default.
 const THEME_KEY = "idx-theme";
+const THEMES = ["dark", "light"];
 
 const readTheme = () => {
     try {
-        return localStorage.getItem(THEME_KEY) || "dark";
+        const stored = localStorage.getItem(THEME_KEY);
+        // anything else (including the old "auto" setting) falls back to dark
+        return THEMES.includes(stored) ? stored : "dark";
     } catch (e) {
         return "dark";
     }
 };
 
+// Returns [theme, setTheme]; put the theme on the page wrapper as data-theme.
 const useIndexTheme = () => {
     const [theme, setTheme] = useState(readTheme);
 
@@ -21,10 +25,7 @@ const useIndexTheme = () => {
         } catch (e) {}
     }, [theme]);
 
-    // Value for the data-theme attribute on the page wrapper
-    const themeAttr = theme === "auto" ? undefined : theme;
-
-    return [theme, setTheme, themeAttr];
+    return [theme, setTheme];
 };
 
 export default useIndexTheme;

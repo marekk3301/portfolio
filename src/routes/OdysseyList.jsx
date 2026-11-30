@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-import Topbar from '../components/odyssey/Topbar';
+import Topbar from '../components/Topbar';
 import useIndexTheme from '../components/useIndexTheme';
 import usePageTitle from '../components/usePageTitle';
 
@@ -32,7 +32,7 @@ const ProjectRow = ({ project }) => (
 );
 
 const OdysseyList = () => {
-    const [, , themeAttr] = useIndexTheme();
+    const [theme] = useIndexTheme();
     usePageTitle("Odyssey of the Mind");
 
     useEffect(() => {
@@ -43,7 +43,7 @@ const OdysseyList = () => {
     const coached = projects.filter((p) => p.role === "coach");
 
     return (
-        <div className="idx ootm" data-theme={themeAttr}>
+        <div className="idx sub ootm" data-theme={theme}>
             <div className="wrap">
                 <Topbar
                     back="/main"

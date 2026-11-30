@@ -24,7 +24,7 @@ const CONFIG = {
     ],
 };
 
-const THEMES = [["dark", "Dark"], ["light", "Light"], ["auto", "Auto"]];
+const THEMES = [["dark", "Dark"], ["light", "Light"]];
 const PIXEL_GRID = 6; // squares per side in the hover fill
 
 const pad = (n, width) => String(n).padStart(width, "0");
@@ -75,13 +75,13 @@ const ArucoTag = ({ bits }) => (
 );
 
 const Landing = () => {
-    const [theme, setTheme, themeAttr] = useIndexTheme();
+    const [theme, setTheme] = useIndexTheme();
     const [markerId, setMarkerId] = useState(() => randomMarkerId());
 
     usePageTitle(CONFIG.name.join(" "));
 
     return (
-        <div className="idx landing" data-theme={themeAttr}>
+        <div className="idx landing" data-theme={theme}>
             <main className="cross">
                 <section className="cell meta" aria-label="About">
                     <div className="mono dim">Index / personal archive</div>

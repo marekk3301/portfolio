@@ -7,7 +7,8 @@ const Topbar = ({ back, backLabel, crumbs }) => {
 
     useEffect(() => {
         const handleKeyDown = (event) => {
-            if (event.key === "Escape") navigate(back);
+            // defaultPrevented: something on the page (e.g. an open fullscreen photo) already used this Escape
+            if (event.key === "Escape" && !event.defaultPrevented) navigate(back);
         };
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);

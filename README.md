@@ -130,11 +130,7 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
     "certificate": "certificate_file.pdf" // Should be placed in /public/assets/awards
   },
   "team": "Teammate One, Teammate Two, ...",
-  "gallery": [
-    "gallery_folder_name", // Should be created in /public/assets/hackathon_galleries
-    "image_1.jpg", // Should be placed in /public/assets/hackathon_galleries/gallery_folder_name
-    "image_2.jpg"
-  ],
+  "gallery": "gallery_folder_name", // Folder in /public/assets/hackathon_galleries; photos load automatically
   "links": {
     "GitHub": "https://github.com/...",
     "Devpost": "https://devpost.com/...",
@@ -162,7 +158,7 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
 | `event.awards` | `array` | Array of placement badges: `1`, `2`, `3`, `"special"`, `"community"`, `"trophy"`. |
 | `event.certificate` | `string` | Certificate PDF filename inside `public/assets/awards/` (or `""` if none). |
 | `team` | `string` | Comma-separated list of teammates (Marek Kudła is appended automatically). |
-| `gallery` | `array` | First element is the subdirectory name in `public/assets/hackathon_galleries/`, followed by image filenames. |
+| `gallery` | `string` \| `array` | Folder name in `public/assets/hackathon_galleries/`: every photo named `<folder>-<number>.jpg/png/webp/gif/avif` is shown, in number order. Files named any other way (e.g. `_<folder>-9.jpg`) are skipped. Or an array `[folder, "a.jpg", "b.jpg"]` to list exact files, or `[]` for no gallery. |
 | `links` | `object` | Key-value dictionary of link labels and destination URLs. |
 
 ---
@@ -175,7 +171,7 @@ To add a new project to the portfolio:
    - Place project icon in `public/assets/hackathon_project_icons/<icon_name>.svg` (or `.png`).
    - Place event logo in `public/assets/event_logos/<logo_name>.png`.
    - Place any certificates in `public/assets/awards/<cert_name>.pdf`.
-   - Create a directory `public/assets/hackathon_galleries/<project_folder>/` and add gallery photos.
+   - Create a directory `public/assets/hackathon_galleries/<project_folder>/` and add gallery photos named `<project_folder>-1.jpg`, `<project_folder>-2.jpg`, … `scripts/galleries.js` indexes them into `src/assets/galleryIndex.json` (generated, not committed) before `npm start` and `npm run build`; restart `npm start` after adding photos.
 2. **Update Dataset:**
    - Open `src/assets/hackathons.json`.
    - Append a new JSON entry with an incremented `id` following the schema above.
@@ -194,30 +190,27 @@ graph TD
     Router -->|/main| Landing[Landing.jsx]
     Router -->|/craft| CraftHackathon[CraftHackathon.jsx]
 
+    Router -->|/odyssey| OdysseyList[OdysseyList.jsx]
+    Router -->|/odyssey/:id| OdysseyProject[OdysseyProject.jsx]
+
+    HackathonProject --> Topbar[Topbar.jsx]
     HackathonProject --> MediaFrame[MediaFrame.jsx]
-    HackathonProject --> ProjectDescription[ProjectDescription.jsx]
-    HackathonProject --> EventInfo[EventInfo.jsx]
-    HackathonProject --> ExternalLinks[ExternalLinks.jsx]
-    HackathonProject --> Authors[Authors.jsx]
+    HackathonProject --> Award[Award.jsx]
     HackathonProject --> Gallery[Gallery.jsx]
-    HackathonProject --> CloseButton[CloseButton.jsx]
-
-    EventInfo --> EventBanner[EventBanner.jsx]
-    EventInfo --> EventDetails[EventDetails.jsx]
-    EventBanner --> Award[Award.jsx]
-
-    Gallery --> GalleryItem[GalleryItem.jsx]
     Gallery --> FullscreenImage[FullscreenImage.jsx]
+    OdysseyList --> Topbar
+    OdysseyProject --> Topbar
 ```
 
 - **`App.js`**: Top-level route definitions (`/`, `/project/:id`, `/main`, `/craft`). Includes an optional `desktopLock` flag to toggle under-construction states.
 - **`HackathonProjectList.jsx`**: Renders the dynamic icon matrix by iterating through `hackathons.json`.
 - **`HackathonProject.jsx`**: Dynamically matches `:id` with `hackathons.json` to hydrate the detailed view.
 - **`CraftHackathon.jsx`**: Dedicated invite & information landing page for the upcoming 12.09.2026 Craft Hackathon with interactive tool arsenal hover cards, timeline, FAQs, and RSVP.
-- **`MediaFrame.jsx`**: Polymorphic media player switching between `<iframe>` (YouTube), `<video>` (local MP4), and `<img>`.
-- **`Award.jsx`**: Inline SVG rendering engine supporting custom colored badges for podium placements (`1`, `2`, `3`), special recognitions, and community trophies.
-- **`Gallery.jsx` & `FullscreenImage.jsx`**: Responsive gallery with React state-driven lightbox overlay for distraction-free viewing.
-- **`CloseButton.jsx`**: Custom styled return button providing effortless return navigation to the project grid.
+- **`Topbar.jsx`**: Esc key button and breadcrumbs for the sub-pages; pressing Escape goes back.
+- **`MediaFrame.jsx`**: Shows the project's result as an `<iframe>` (YouTube), `<video>` (local MP4) or `<img>`.
+- **`Award.jsx`**: Inline SVG badges for podium placements (`1`, `2`, `3`), special and community awards, drawn in the current text colour so they follow the theme. Any other value is shown as text.
+- **`Gallery.jsx` & `FullscreenImage.jsx`**: Square thumbnail grid with a fullscreen photo overlay (click, Escape or the browser's Back button closes it).
+- **`useIndexTheme.js`**: Dark / light theme shared by the Landing, Odyssey and hackathon pages, stored in `localStorage`; dark is the default.
 
 ---
 
@@ -239,8 +232,8 @@ The signature visual style is achieved with native CSS drop-shadow filters simul
 ```
 
 ### Responsive Design
-- **Mobile First (`< 1024px`)**: Compact 3-column project grid with single-column vertical project details.
-- **Desktop (`>= 1024px`)**: Auto-fitting icon grid (`repeat(auto-fit, minmax(90px, 1fr))`) and 2-column project split view (Media + Description on top, Details + Gallery on bottom).
+- **Project list**: compact 3-column icon grid on mobile, auto-fitting grid (`repeat(auto-fit, minmax(90px, 1fr))`) from 1024px.
+- **Project page**: same layout as the Odyssey pages (shared styles in `Index.css`): a hero with the description, facts and team next to the project's media, then links and the gallery. Below 860px everything stacks in one column.
 
 ---
 

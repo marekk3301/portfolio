@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import Topbar from '../components/odyssey/Topbar';
+import Topbar from '../components/Topbar';
 import Figure from '../components/odyssey/Figure';
 import Drawing from '../components/odyssey/Drawing';
 import useIndexTheme from '../components/useIndexTheme';
@@ -23,7 +23,7 @@ const Frame = () => (
 );
 
 const SectionHeading = ({ title, note }) => (
-    <div className="sec-h"><h3>{title}</h3><span className="mono dim">{note}</span></div>
+    <div className="sec-h"><h3>{title}</h3>{note && <span className="mono dim">{note}</span>}</div>
 );
 
 const SpecList = ({ rows, note }) => (
@@ -273,7 +273,7 @@ const ProjectPage = ({ project }) => {
 
 const OdysseyProject = () => {
     const { id } = useParams();
-    const [, , themeAttr] = useIndexTheme();
+    const [theme] = useIndexTheme();
     const entry = projects.find((p) => String(p.id) === id);
     const project = entry ? withPlaceholders(entry) : null;
 
@@ -284,7 +284,7 @@ const OdysseyProject = () => {
     }, [id]);
 
     return (
-        <div className="idx ootm pj" data-theme={themeAttr} style={project ? { "--accent": project.accent, "--c": project.accent } : undefined}>
+        <div className="idx sub ootm pj" data-theme={theme} style={project ? { "--accent": project.accent, "--c": project.accent } : undefined}>
             <div className="wrap">
                 <Topbar
                     back="/odyssey"

@@ -1,5 +1,6 @@
-/* Shared tokens and base styles for the index-style pages (Landing, Odyssey of the Mind).
-   Everything is scoped to .idx so the hackathon pages keep their own styles. */
+/* Shared tokens and base styles for the index-style pages (Landing, Odyssey of the Mind, hackathons).
+   Everything is scoped to .idx so the other pages (Craft Hackathon) keep their own styles.
+   Theme: dark by default, light when data-theme="light". */
 
 /* Variable font (100..900) so font-weight animates smoothly instead of snapping between static weights */
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Courier+Prime:wght@400;700&display=swap');
@@ -34,9 +35,6 @@
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background .4s ease, color .4s ease;
-}
-@media (prefers-color-scheme: light) {
-  .idx:not([data-theme="dark"]) { --bg: #b5bac0; --fg: #090b0d; --dim: #4c535b; --line: #979da5; color-scheme: light; }
 }
 .idx[data-theme="light"] { --bg: #b5bac0; --fg: #090b0d; --dim: #4c535b; --line: #979da5; color-scheme: light; }
 
@@ -76,5 +74,45 @@
 .idx .seg { display: inline-flex; border: 1px solid var(--fg); }
 .idx .seg button { background: none; border: 0; padding: 7px 10px; cursor: pointer; }
 .idx .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* ---------- sub-pages (Odyssey, hackathon projects): Esc + breadcrumbs, hero, section headings ---------- */
+.sub {
+  padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.sub .wrap { max-width: 1040px; margin: 0 auto; }
+
+.sub .topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+.sub .esc {
+  display: inline-grid; place-items: center; width: 46px; height: 40px;
+  border: 1.5px solid var(--fg); border-bottom-width: 4px; border-radius: 7px;
+  font-family: var(--font-mono); font-size: 12px;
+  transition: transform .15s, border-bottom-width .15s;
+}
+.sub .esc:hover { transform: translateY(1px); }
+.sub .esc:active { transform: translateY(3px); border-bottom-width: 1.5px; }
+.sub .crumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sub .crumbs a:hover { color: var(--fg); }
+
+/* colour swatch */
+.sub .sw { display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--c); vertical-align: 0; }
+
+.sub .pj-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.sub .pj-kicker { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.sub .pj-title { font-size: clamp(40px, 6.4vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: .92; }
+.sub .pj-lede { margin-top: 22px; max-width: 48ch; color: var(--dim); font-size: 16px; }
+.sub .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 32px 0 0; }
+.sub .facts div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sub .facts dt { color: var(--dim); }
+.sub .facts dd { margin: 0; text-align: right; }
+.sub .people { display: grid; gap: 10px; margin: 24px 0 0; }
+.sub .people div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.sub .people dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+.sub .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fg); padding-bottom: 10px; margin: 72px 0 28px; }
+.sub .sec-h h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+
+@media (max-width: 860px) {
+  .sub .pj-hero { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (prefers-reduced-motion: reduce) { .idx, .idx * { transition: none !important; } }

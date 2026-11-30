@@ -1,27 +1,33 @@
 import { Link } from "react-router-dom";
 
+import useIndexTheme from '../components/useIndexTheme';
+
+import "../css/Index.css"
 import "../css/HackathonProjectList.css"
 
 import hackathons from '../assets/hackathons.json';
 import { hackathonIconUrl } from '../assetPaths';
 
 const HackathonProjectList = () => {
+    const [theme] = useIndexTheme();
 
     const projectList = hackathons
       .filter((hackathon) => hackathon.id)
       .map((hackathon) => (
         <div className="project__icon" key={hackathon.id}>
-          <Link to={"/project/" + hackathon.id}>
+          <Link to={"/project/" + hackathon.id} title={hackathon.name}>
             <img className="glitch" src={hackathonIconUrl(hackathon.icon || "generic.svg")} alt={hackathon.name} />
           </Link>
         </div>
       ));
 
     return (
-      <div className="list__container">
-        <div className="list__mask">
-          <div className="project__list">
-            {projectList}
+      <div className="idx hk-list" data-theme={theme}>
+        <div className="list__container">
+          <div className="list__mask">
+            <div className="project__list">
+              {projectList}
+            </div>
           </div>
         </div>
       </div>
