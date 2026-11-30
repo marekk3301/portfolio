@@ -9,12 +9,12 @@ import ExternalLinks from '../components/ExternalLinks';
 import Gallery from '../components/Gallery';
 import CloseButton from '../components/CloseButton';
 
-import "../css/Project.css"
+import "../css/HackathonProject.css"
 
 import hackathons from '../assets/hackathons.json';
 
 
-const Project = () => {
+const HackathonProject = () => {
     const { id } = useParams();
     const hackathon = hackathons.find(h => String(h.id) === id);
 
@@ -56,4 +56,4 @@ const Project = () => {
     );
 };
 
-export default Project;
+export default HackathonProject;

@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import GalleryItem from './GalleryItem';
 import FullscreenImage from './FullscreenImage';
+import { hackathonGalleryUrl } from '../assetPaths';
 import '../css/Gallery.css';
 
 const Gallery = ({ gallery }) => {
@@ -9,7 +10,7 @@ const Gallery = ({ gallery }) => {
     const navigate = useNavigate();
 
     const folderName = gallery[0];
-    const imageList = gallery.slice(1).map((image) => `${process.env.PUBLIC_URL}/galleries/${folderName}/${image}`);
+    const imageList = gallery.slice(1).map((image) => hackathonGalleryUrl(`${folderName}/${image}`));
 
     // The open image lives in history state, so the browser's Back button closes it
     // instead of leaving the project page.

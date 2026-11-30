@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { odysseyUrl } from '../../assetPaths';
 
 const pad = (n, width) => String(n).padStart(width, "0");
 
 // Scene units: the placeholder vehicle is 2.2 long, the projector base ring is 1.84 in radius.
 const BASE_RADIUS = 1.84;
-const MAX_MODEL_RADIUS = 1.45;   // loaded models stay inside the inner ring (1.55)
-const MAX_MODEL_HEIGHT = 1.8;
-const FRAME_MARGIN = 1.08;       // a little breathing room for the overlay labels
+const MAX_MODEL_RADIUS = 1.5;    // loaded models stay inside the inner ring (1.55)
+const MAX_MODEL_HEIGHT = 2.4;
+const FRAME_MARGIN = 1.12;       // breathing room around the edges, for the overlay labels
 const CAMERA_DIRECTION = new THREE.Vector3(3.6, 2.1, 3.6).normalize(); // 3/4 view from slightly above
 
 const vertexShader = `
@@ -87,15 +88,50 @@ const HoloViewer = ({ accent, model, modelUp = "z" }) => {
 
         // Aim the camera so the model (at any rotation) and the projector base fit the view
         // both horizontally and vertically, whatever the viewer's aspect ratio.
+        // The spinning model is treated as a cylinder (footprint radius × height). Points around
+        // that cylinder and the base ring are projected into the camera's view, and the camera
+        // moves in just far enough for all of them to fit, then the picture is centred vertically.
         const fitCamera = () => {
-            const centerY = bounds.height / 2;
-            const footprint = Math.max(bounds.radius, BASE_RADIUS);
-            const sphereRadius = Math.hypot(footprint, centerY);
-            const vFov = THREE.MathUtils.degToRad(camera.fov);
-            const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-            const distance = (sphereRadius / Math.sin(Math.min(vFov, hFov) / 2)) * FRAME_MARGIN;
-            camera.position.copy(CAMERA_DIRECTION).multiplyScalar(distance).add(new THREE.Vector3(0, centerY, 0));
-            camera.lookAt(0, centerY, 0);
+            const points = [];
+            for (let i = 0; i < 48; i++) {
+                const a = (i / 48) * Math.PI * 2, cos = Math.cos(a), sin = Math.sin(a);
+                points.push(new THREE.Vector3(cos * BASE_RADIUS, 0, sin * BASE_RADIUS));
+                points.push(new THREE.Vector3(cos * bounds.radius, 0, sin * bounds.radius));
+                points.push(new THREE.Vector3(cos * bounds.radius, bounds.height, sin * bounds.radius));
+            }
+
+            const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), CAMERA_DIRECTION).normalize();
+            const up = new THREE.Vector3().crossVectors(CAMERA_DIRECTION, right).normalize();
+            const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / FRAME_MARGIN;
+            const tanH = (Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect) / FRAME_MARGIN;
+
+            // smallest camera distance from the target that keeps every point inside the frame
+            const solve = (target) => {
+                let distance = 0;
+                const rel = new THREE.Vector3();
+                for (const p of points) {
+                    rel.subVectors(p, target);
+                    const depth = rel.dot(CAMERA_DIRECTION); // towards the camera
+                    distance = Math.max(distance, depth + Math.abs(rel.dot(right)) / tanH, depth + Math.abs(rel.dot(up)) / tanV);
+                }
+                let top = -Infinity, bottom = Infinity;
+                for (const p of points) {
+                    rel.subVectors(p, target);
+                    const y = rel.dot(up) / (distance - rel.dot(CAMERA_DIRECTION));
+                    top = Math.max(top, y);
+                    bottom = Math.min(bottom, y);
+                }
+                return { distance, offset: ((top + bottom) / 2) * distance };
+            };
+
+            const target = new THREE.Vector3(0, bounds.height / 2, 0);
+            for (let pass = 0; pass < 3; pass++) {
+                target.addScaledVector(up, solve(target).offset);
+            }
+            const { distance } = solve(target);
+
+            camera.position.copy(CAMERA_DIRECTION).multiplyScalar(distance).add(target);
+            camera.lookAt(target);
             camera.far = distance * 3;
             camera.updateProjectionMatrix();
         };
@@ -129,7 +165,7 @@ const HoloViewer = ({ accent, model, modelUp = "z" }) => {
         let disposed = false;
         if (model) {
             new STLLoader().load(
-                `${process.env.PUBLIC_URL}/galleries/${model}`,
+                odysseyUrl(model),
                 (geometry) => {
                     if (disposed) return;
                     // centre the model on the rotation axis; the viewer is Y-up, most CAD exports are Z-up

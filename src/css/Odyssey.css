@@ -51,7 +51,9 @@
 .ootm .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .ootm .facts dt { color: var(--dim); }
 .ootm .facts dd { margin: 0; text-align: right; }
-.ootm .team { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ootm .people { display: grid; gap: 10px; margin: 24px 0 0; }
+.ootm .people div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ootm .people dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
 /* figures: real image, or a dashed placeholder box */
 .ootm .fig { margin: 0; display: grid; gap: 8px; min-width: 0; }
@@ -75,6 +77,20 @@
 .ootm .panel > .sec-h:first-child { margin-top: 0; }
 .ootm .sec-h h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
 
+/* vehicle switcher (seasons with more than one vehicle) */
+.ootm .vehicle-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.ootm .vehicle-tab { position: relative; background: none; border: 0; text-align: left; padding: 14px 16px; min-height: 84px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; cursor: pointer; }
+.ootm .vehicle-tab-name { align-self: flex-start; font-size: 17px; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+.ootm .vehicle-tab:hover .frame, .ootm .vehicle-tab:focus-visible .frame { inset: -6px; }
+.ootm .vehicle-tab:hover .frame i, .ootm .vehicle-tab:focus-visible .frame i { width: 10%; height: 10%; }
+.ootm .vehicle-tab:hover .fill, .ootm .vehicle-tab:focus-visible .fill { background-size: 100% 100%; color: var(--bg); }
+.ootm .vehicle-tab:focus-visible { outline: none; }
+
+/* vehicle name above its spec list */
+.ootm .vehicle-info { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.ootm .vehicle-name { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--fg); }
+.ootm .vehicle-name h4 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; overflow-wrap: anywhere; }
+
 /* hologram */
 .ootm .holo-row { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; }
 .ootm .viewer { position: relative; aspect-ratio: 16/10; max-width: 100%; background: var(--screen); color: var(--screen-fg); overflow: hidden; }
@@ -92,8 +108,16 @@
 .ootm .spec dd { margin: 0; }
 .ootm .spec p { padding-top: 14px; color: var(--dim); font-size: 13px; }
 
-.ootm .sheet { overflow-x: auto; border: 1px solid var(--line); }
-.ootm .sheet svg { display: block; min-width: 640px; width: 100%; height: auto; color: var(--fg); }
+/* technical drawing: shown as a paper sheet in both themes */
+.ootm .drawing { margin: 0; display: grid; gap: 8px; }
+.ootm .sheet { overflow-x: auto; border: 1px solid var(--line); background: #fff; }
+.ootm .sheet a { display: block; cursor: zoom-in; }
+.ootm .sheet img { display: block; min-width: 640px; width: 100%; height: auto; }
+.ootm .sheet--pdf object { display: block; width: 100%; aspect-ratio: 1.414; min-height: 420px; border: 0; }
+.ootm .sheet--pdf p { padding: 24px; color: var(--ink); }
+.ootm .sheet--pdf p a { text-decoration: underline; }
+.ootm .drawing figcaption { display: flex; justify-content: space-between; gap: 16px; }
+.ootm .drawing figcaption a:hover { color: var(--fg); }
 
 /* build log */
 .ootm .log { display: grid; gap: 56px; }

@@ -1,12 +1,13 @@
 import React from 'react';
 import Award from './Award';
+import { awardUrl, eventLogoUrl } from '../assetPaths';
 
 import "../css/Event.css"
 
 const EventBanner = ({ logo, awards }) => {
     const [awardList, certificate] = awards;
-    const logoPath = process.env.PUBLIC_URL + "/galleries/event_logos/" + logo;
-    const awardPath = process.env.PUBLIC_URL + "/galleries/awards/" + certificate;
+    const logoPath = eventLogoUrl(logo);
+    const awardPath = awardUrl(certificate);
 
     return (
         <div className='event__banner'>

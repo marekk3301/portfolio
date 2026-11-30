@@ -25,7 +25,7 @@ const ProjectRow = ({ project }) => (
             <span className="row-wf mono">
                 {project.worldFinals
                     ? <><span className="sw" />World Finals</>
-                    : <span className="dim">Regional / national</span>}
+                    : <span className="dim">National</span>}
             </span>
         </Link>
     </li>
@@ -63,12 +63,12 @@ const OdysseyList = () => {
                     </div>
                 </header>
 
-                <div className="group-h"><h2>Competed</h2><span className="mono dim">Team member</span></div>
+                <div className="group-h"><h2>Competed</h2></div>
                 <ul className="rows">
                     {competed.map((p) => <ProjectRow key={p.id} project={p} />)}
                 </ul>
 
-                <div className="group-h"><h2>Coached</h2><span className="mono dim">Coach</span></div>
+                <div className="group-h"><h2>Coached</h2></div>
                 <ul className="rows">
                     {coached.map((p) => <ProjectRow key={p.id} project={p} />)}
                 </ul>

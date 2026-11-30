@@ -1,17 +1,18 @@
 import { Link } from "react-router-dom";
 
-import "../css/ProjectList.css"
+import "../css/HackathonProjectList.css"
 
 import hackathons from '../assets/hackathons.json';
+import { hackathonIconUrl } from '../assetPaths';
 
-const ProjectList = () => {
+const HackathonProjectList = () => {
 
     const projectList = hackathons
       .filter((hackathon) => hackathon.id)
       .map((hackathon) => (
         <div className="project__icon" key={hackathon.id}>
           <Link to={"/project/" + hackathon.id}>
-            <img className="glitch" src={process.env.PUBLIC_URL + "/galleries/project_icons/" + (hackathon.icon || "generic.svg")} alt={hackathon.name} />
+            <img className="glitch" src={hackathonIconUrl(hackathon.icon || "generic.svg")} alt={hackathon.name} />
           </Link>
         </div>
       ));
@@ -27,4 +28,4 @@ const ProjectList = () => {
     );
   }
 
-  export default ProjectList
+  export default HackathonProjectList

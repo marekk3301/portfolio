@@ -5,39 +5,58 @@
   shows the placeholder instead. To fill a page in, copy the field into that
   project's entry in odyssey.json and replace the text.
 
-  Figures are { "caption": "...", "src": "odyssey/<folder>/<file>.jpg", "ar": "4/3" }.
-  "src" is relative to public/galleries; without it a dashed placeholder box is shown.
+  Files live in public/assets/odyssey/<season end year>/, e.g. 2015/16 -> public/assets/odyssey/2016/.
+  Every path in odyssey.json (src, model, drawing) is relative to public/assets/odyssey.
+
+  Figures are { "caption": "...", "src": "2016/team.jpg", "ar": "4/3" }.
+  Without "src" a dashed placeholder box is shown.
   "ar" is the box's aspect ratio (only used for placeholders, real images keep their own).
 
   Fields in odyssey.json:
     id, role ("member" | "coach"), season, title, problem, category, division,
     worldFinals (true | false), accent (colour for the hologram and timeline),
-    model        path to an .stl file relative to public/galleries (null = placeholder vehicle)
-    modelUp      which axis of the .stl points up: "z" (default, most CAD exports), "y" or "x"
-    lede, score, placement, team, keyPhoto,
-    vehicleSpec, specNote, buildLog,
+    lede, cost_limit, score, placement, team, coaches, keyPhoto,
+    vehicles     list of the season's vehicles (usually 1, up to 3); the Technical tab switches between them.
+                 Each vehicle (every field optional, missing ones use VEHICLE_PLACEHOLDER below):
+                   name       the vehicle's own name
+                   model      path to an .stl file, e.g. "2016/pojazd.stl" (missing = placeholder vehicle)
+                   modelUp    which axis of the .stl points up: "z" (default, most CAD exports), "y" or "x"
+                   spec       [["Label", "value"], ...] rows next to the 3D view
+                   specNote   small note under the spec rows
+                   drawing    { "src": "2016/drawing.pdf", "caption": "..." } (.png, .jpg, .svg or .pdf)
+    buildLog     shared by all vehicles,
     video        YouTube embed URL,
     performanceSpec, script, scriptNotes, rehearsalPhoto, costumes,
     trip         World Finals: location, dates, placement, distance, days
 */
 
-const PLACEHOLDERS = {
-    lede: "One or two sentences on the problem and your team's answer to it. What did the vehicle have to do, and what story did the performance tell?",
-    score: "—",
-    placement: "—",
-    team: ["Member A", "Member B", "Member C", "Member D", "Member E", "Member F", "Member G"],
-    keyPhoto: { caption: "Key photo · team with the vehicle", ar: "4/3" },
-
-    vehicleSpec: [
-        ["Length", "2200 mm"],
-        ["Track", "1320 mm"],
-        ["Mass", "— kg"],
+// Defaults for each entry in a project's "vehicles" list
+export const VEHICLE_PLACEHOLDER = {
+    model: null,
+    modelUp: "z",
+    spec: [
+        ["Dimensions", "2200 × 1320 mm"],
+        ["Distance to travel", "— m"],
         ["Drive", "—"],
         ["Power", "—"],
         ["Frame", "—"],
         ["CAD", "—"],
     ],
-    specNote: "Figures here are example values that match the placeholder model.",
+    specNote: null,
+    drawing: { src: "drawing-placeholder.png" },
+};
+
+const PLACEHOLDERS = {
+    lede: "One or two sentences on the problem and your team's answer to it. What did the vehicle have to do, and what story did the performance tell?",
+    cost_limit: "— $", 
+    score: "—",
+    placement: "—",
+    team: ["Member A", "Member B", "Member C", "Member D", "Member E", "Member F", "Member G"],
+    coaches: ["Coach 1", "Coach 2"],
+    keyPhoto: { caption: "", ar: "4/3" },
+
+    vehicles: [{}],   // one placeholder vehicle
+
 
     buildLog: [
         {
@@ -53,7 +72,7 @@ const PLACEHOLDERS = {
         {
             month: "Jan", week: "Week 18", title: "Testing and redesign",
             text: "Runs on the real course, measurements, and the changes they forced. Good place for a before/after pair and a table of test results.",
-            figures: [{ caption: "Before" }, { caption: "After" }],
+            figures: [{ caption: "Before" }, { caption: "After" } ],
         },
         {
             month: "Mar", week: "Week 26", title: "Competition build",
@@ -131,10 +150,18 @@ const PLACEHOLDERS = {
 };
 
 // Project entry with every missing field filled from the placeholders
-export const withPlaceholders = (project) => ({
-    ...PLACEHOLDERS,
-    ...project,
-    trip: { ...PLACEHOLDERS.trip, ...(project.trip || {}) },
-});
+export const withPlaceholders = (project) => {
+    const vehicles = project.vehicles && project.vehicles.length > 0 ? project.vehicles : PLACEHOLDERS.vehicles;
+    return {
+        ...PLACEHOLDERS,
+        ...project,
+        vehicles: vehicles.map((vehicle, i) => ({
+            ...VEHICLE_PLACEHOLDER,
+            name: `Vehicle ${String(i + 1).padStart(2, "0")}`,
+            ...vehicle,
+        })),
+        trip: { ...PLACEHOLDERS.trip, ...(project.trip || {}) },
+    };
+};
 
 export default PLACEHOLDERS;

@@ -38,40 +38,77 @@ const SpecList = ({ rows, note }) => (
 const SCRIPT_CLASSES = { scene: "scene", action: "act", character: "who", paren: "par", line: "line" };
 
 /* ---------------- Technical ---------------- */
-const TechnicalPanel = ({ project }) => (
-    <section className="panel" id="pn-tech" role="tabpanel" aria-labelledby="tab-tech">
-        <SectionHeading title="Vehicle" note="3D model" />
-        <div className="holo-row">
-            <Suspense fallback={<div className="viewer"><div className="v-msg mono">Loading 3D view…</div></div>}>
-                <HoloViewer accent={project.accent} model={project.model} modelUp={project.modelUp} />
-            </Suspense>
-            <SpecList rows={project.vehicleSpec} note={project.specNote} />
-        </div>
-
-        <SectionHeading title="Drawings" note="General arrangement" />
-        <Drawing title={project.title} />
-
-        <SectionHeading title="Build log" note="From brief to competition" />
-        <div className="log">
-            {project.buildLog.map((entry, i) => (
-                <article className="entry" key={i}>
-                    <div className="entry-meta mono dim"><strong>{entry.month}</strong><span>{entry.week}</span></div>
-                    <div className="entry-body">
-                        <h4>{entry.title}</h4>
-                        <p>{entry.text}</p>
-                        {entry.figures && entry.figures.length > 0 && (
-                            <div className="figs">
-                                {entry.figures.map((fig, j) => (
-                                    <Figure key={j} figure={fig} ar={entry.figures.length === 2 ? "4/3" : "1/1"} />
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </article>
-            ))}
-        </div>
-    </section>
+// Switcher between a season's vehicles; hidden when there's only one
+const VehicleTabs = ({ vehicles, active, onSelect }) => (
+    <div className="vehicle-tabs" role="tablist" aria-label="Vehicles">
+        {vehicles.map((vehicle, i) => {
+            const selected = i === active;
+            return (
+                <button
+                    key={i}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={`vehicle-tab${selected ? " frame-on fill-on" : ""}`}
+                    onClick={() => onSelect(i)}
+                >
+                    <Frame />
+                    <span className="mono dim">V / {pad(i + 1, 2)}</span>
+                    <span className="vehicle-tab-name fill">{vehicle.name}</span>
+                </button>
+            );
+        })}
+    </div>
 );
+
+const TechnicalPanel = ({ project }) => {
+    const [active, setActive] = useState(0);
+    const vehicles = project.vehicles;
+    const vehicle = vehicles[Math.min(active, vehicles.length - 1)];
+    const several = vehicles.length > 1;
+
+    return (
+        <section className="panel" id="pn-tech" role="tabpanel" aria-labelledby="tab-tech">
+            <SectionHeading title={several ? "Vehicles" : "Vehicle"} note="3D model" />
+            {several && <VehicleTabs vehicles={vehicles} active={active} onSelect={setActive} />}
+            <div className="holo-row">
+                <Suspense fallback={<div className="viewer"><div className="v-msg mono">Loading 3D view…</div></div>}>
+                    <HoloViewer accent={project.accent} model={vehicle.model} modelUp={vehicle.modelUp} />
+                </Suspense>
+                <div className="vehicle-info">
+                    <div className="vehicle-name">
+                        {several && <span className="mono dim">V / {pad(active + 1, 2)}</span>}
+                        <h4>{vehicle.name}</h4>
+                    </div>
+                    <SpecList rows={vehicle.spec} note={vehicle.specNote} />
+                </div>
+            </div>
+
+            <SectionHeading title="Drawings" note={several ? vehicle.name : "Technical Drawing"} />
+            <Drawing drawing={vehicle.drawing} />
+
+            <SectionHeading title="Build log" note="From brief to competition" />
+            <div className="log">
+                {project.buildLog.map((entry, i) => (
+                    <article className="entry" key={i}>
+                        <div className="entry-meta mono dim"><strong>{entry.month}</strong><span>{entry.week}</span></div>
+                        <div className="entry-body">
+                            <h4>{entry.title}</h4>
+                            <p>{entry.text}</p>
+                            {entry.figures && entry.figures.length > 0 && (
+                                <div className="figs">
+                                    {entry.figures.map((fig, j) => (
+                                        <Figure key={j} figure={fig} ar={entry.figures.length === 2 ? "4/3" : "1/1"} />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+};
 
 /* ---------------- Artistic ---------------- */
 const ArtisticPanel = ({ project }) => (
@@ -184,13 +221,22 @@ const ProjectPage = ({ project }) => {
                         <div><dt>Problem</dt><dd>{project.problem}</dd></div>
                         <div><dt>Category</dt><dd>{project.category || "—"}</dd></div>
                         <div><dt>Division</dt><dd>{project.division}</dd></div>
-                        <div><dt>Furthest</dt><dd>{project.worldFinals ? "World Finals" : "Regional"}</dd></div>
+                        <div><dt>Cost Limit</dt><dd>{project.cost_limit}</dd></div>
                         <div><dt>Score</dt><dd>{project.score}</dd></div>
                         <div><dt>Placement</dt><dd>{project.placement}</dd></div>
                     </dl>
-                    <div className="team mono dim">
-                        {project.team.map((member) => <span key={member}>{member}</span>)}
-                    </div>
+                    <dl className="people mono">
+                        <div>
+                            <dt className="dim">Team</dt>
+                            <dd>{project.team.map((member) => <span key={member}>{member}</span>)}</dd>
+                        </div>
+                        {project.coaches && project.coaches.length > 0 && (
+                            <div>
+                                <dt className="dim">{project.coaches.length === 1 ? "Coach" : "Coaches"}</dt>
+                                <dd>{project.coaches.map((coach) => <span key={coach}>{coach}</span>)}</dd>
+                            </div>
+                        )}
+                    </dl>
                 </div>
                 <Figure figure={project.keyPhoto} ar="4/3" />
             </header>

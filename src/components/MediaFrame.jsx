@@ -1,10 +1,11 @@
 import React from 'react';
 
 import "../css/MediaFrame.css"
+import { hackathonGalleryUrl } from '../assetPaths';
 
-// Local files are given relative to public/galleries; full URLs are used as-is.
+// Local files are given relative to public/assets/hackathon_galleries; full URLs are used as-is.
 const resolveSource = (solution) =>
-    /^https?:\/\//.test(solution) ? solution : `${process.env.PUBLIC_URL}/galleries/${solution}`;
+    /^https?:\/\//.test(solution) ? solution : hackathonGalleryUrl(solution);
 
 const MediaFrame = ({ solution, solution_display_type }) => {
     if (solution_display_type === "none") {

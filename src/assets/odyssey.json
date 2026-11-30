@@ -1,9 +1,220 @@
 [
-    { "id": 1, "role": "member", "season": "2015/16", "title": "Project 01", "problem": "Problem 1", "category": "Vehicle",     "division": "II",  "worldFinals": false, "accent": "#8fd3c9", "model": "odyssey/pojazd16/pojazd.stl", "modelUp": "z" },
-    { "id": 2, "role": "member", "season": "2016/17", "title": "Project 02", "problem": "Problem 1", "category": "Vehicle",     "division": "II",  "worldFinals": true,  "accent": "#c9b3ff" },
-    { "id": 3, "role": "member", "season": "2017/18", "title": "Project 03", "problem": "Problem 2", "category": "Technical",   "division": "III", "worldFinals": false, "accent": "#ffb38a" },
-    { "id": 4, "role": "member", "season": "2018/19", "title": "Project 04", "problem": "Problem 1", "category": "Vehicle",     "division": "III", "worldFinals": true,  "accent": "#9ecbff" },
-    { "id": 5, "role": "member", "season": "2022/23", "title": "Project 05", "problem": "Problem 4", "category": "Structure",   "division": "III", "worldFinals": true,  "accent": "#e8e28a" },
-    { "id": 6, "role": "coach",  "season": "2023/24", "title": "Project 06", "problem": "Problem 1", "category": "Vehicle",     "division": "I",   "worldFinals": false, "accent": "#ff9fb4" },
-    { "id": 7, "role": "coach",  "season": "2024/25", "title": "Project 07", "problem": "Problem 5", "category": "Performance", "division": "II",  "worldFinals": true,  "accent": "#a8e6a1" }
+    {
+        "id": 1,
+        "role": "member",
+        "season": "2015/16",
+        "title": "No Cycle Recycle",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "II",
+        "worldFinals": true,
+        "accent": "#8fd3c9",
+        "lede": "Teams will build, ride on, and drive a no-cycle, recycling vehicle. It will pick up discarded items, adapt them in some way, and then deliver them to places to be re-used. The vehicle must travel without pedaling for propulsion. In addition, the driver will have an assistant worker riding on the vehicle that will help process the trash items being repurposed. They will make an unplanned stop along the way to perform a random act of kindness.",
+        "vehicles": [
+            {
+                "name": "P.O.J.A.Z.D",
+                "model": "2016/pojazd.stl",
+                "modelUp": "z",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "2x 12V Wiper Motors"]
+                ],
+                "drawing": { "src": "2016/pojazd.png" }
+            }
+        ],
+        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Wiktor", "Marek"],
+        "coaches": ["Dorota", "Rafał", "Paweł"],
+        "cost_limit": "145 $"
+    },
+    {
+        "id": 2,
+        "role": "member",
+        "season": "2016/17",
+        "title": "Catch Us If You Can",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "III",
+        "worldFinals": false,
+        "accent": "#c9b3ff",
+        "lede": "This is your Odyssey, should you choose to accept it… Your team will design, build, and run vehicles from a multi-level Parking Garage to a secret meeting place without being stopped. Vehicles will travel different routes to reach the same destination. During their Odyssey, the vehicles will do something that prevents them from being followed. The performance will include the reason for the meeting, someone that wants to prevent the meeting, a simulation of a scene taking place inside a vehicle as it travels, and a soundtrack to accompany the vehicles’ travel.",
+        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marek"],
+        "coaches": ["Dorota", "Wojtek", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Robercik",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "12x Servo motors"]
+                ]
+            },
+            {
+                "name": "Przekładnia",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "DC Motor, Planetary Gearbox"]
+                ]
+            },
+            {
+                "name": "Robal",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "Linear Actuator"]
+                ]
+            }
+        ],
+        "cost_limit": "145 $"
+    },
+    {
+        "id": 3,
+        "role": "member",
+        "season": "2017/18",
+        "title": "Triathlon Travels",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "III",
+        "worldFinals": true,
+        "accent": "#ffb38a",
+        "lede": "On your mark… get… set… go! In this problem, teams will ride on and drive original vehicles in an Odyssey-style triathlon. They will try to score in “curling,” hit the right targets when “jousting,” and “run track” by navigating a course in two directions. Between these events, the team will entertain the audience and the vehicle will change appearance. All of the action will take place in a team-created performance that features the vehicles’ triathlon travels, a commentator, and a coach.",
+        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marcel", "Marek"],
+        "coaches": ["Dorota", "Julia", "Szymon", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Francis",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "4x4, 12V Wiper Motors"]
+                ]
+            }
+        ],
+        "cost_limit": "- $"
+    },
+    {
+        "id": 4,
+        "role": "member",
+        "season": "2018/19",
+        "title": "OMER to the Rescue, Again",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "III",
+        "worldFinals": true,
+        "accent": "#9ecbff",
+        "lede": "Who better to help those in distress than OMER? In this problem, OMER and his trusty Sidekick travel to different places with suitcases holding all of the parts of an OMER-mobile vehicle! OMER and his Sidekick will assemble and ride on the vehicle where it will function in different ways to “save the day.” Between attempts, the vehicle will be disassembled, put back into the suitcases, and taken to a different area where it will be reassembled and driven again. Finally, the OMER-mobile is thrown a hero’s parade as a show of appreciation!",
+        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marcel", "Marek"],
+        "coaches": ["Dorota", "Krzysiu", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Poduszkowiec",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "Air Blower"]
+                ]
+            },
+            {
+                "name": "Gąska",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "12V Wiper Motor"]
+                ]
+            }
+        ],
+        "cost_limit": "- $"
+    },
+    {
+        "id": 5,
+        "role": "member",
+        "season": "2021/22",
+        "title": "Escape vroOM",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "IV",
+        "worldFinals": true,
+        "accent": "#e8e28a",
+        "lede": "Odyssey teams take their problem-solving skills inside a box as they create a performance that includes one or more team-created vehicles that will help a group of characters escape an unusual room. The vehicle will travel to areas within the room and complete tasks. Each time it completes a task it will release a “clue” that the group will use in the next area to release the next clue, and so on. When the vehicle performs the final task, it will reveal a final clue that allows the group to escape the room and they discover the mystery behind the room!",
+        "team": ["Kinga", "Ada", "Przemek", "Julian", "Marek"],
+        "coaches": ["Dorota", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Strandbeest",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "DC Motor"]
+                ]
+            },
+            {
+                "name": "Bombel",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "Air pump / turbine"]
+                ]
+            },
+            {
+                "name": "Oguras",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "DC Motor"]
+                ]
+            }
+        ],
+        "cost_limit": "- $"
+    },
+    {
+        "id": 6,
+        "role": "coach",
+        "season": "2023/24",
+        "title": "Drive-In Movie",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "II",
+        "worldFinals": true,
+        "accent": "#ff9fb4",
+        "lede": "OM teams get the best seat in the house as they visit a drive-in and even become part of the movie being played! In this problem, teams will design, build, and run a vehicle with a team-created rider that travels to a drive-in theater. In the performance, the movie takes place all around the vehicle when suddenly a team-created special-effect occurs on the vehicle that makes it seem to become part of the action! It will include a lead actor character along with all the fun that comes with this nostalgic outdoor movie experience.",
+        "team": ["Zosia", "Zuzia", "Ania", "Jasiu", "Igor", "Jakub", "Jeremi"],
+        "coaches": ["Dorota", "Marek", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Vehicle",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "2x DC Motors"]
+                ]
+            }
+        ],
+        "cost_limit": "160 $"
+    },
+    {
+        "id": 7,
+        "role": "coach",
+        "season": "2024/25",
+        "title": "The OM-Mazing Race",
+        "problem": "Problem 1",
+        "category": "Vehicle",
+        "division": "III",
+        "worldFinals": true,
+        "accent": "#a8e6a1",
+        "lede": "Ready, set, go! In this problem teams will design, build, and operate an all-terrain vehicle that transports riders on a race for a prize. The performance will include a race to three original, team-created destinations and each leg of the race will include an obstacle that the rider and vehicle must overcome. The performance will include a host that narrates the action and it will conclude with the realization that the prize for finishing the race was not as exciting as the Odyssey they took along the way.",
+        "team": ["Zosia", "Mila", "Ash", "Janek", "Igor", "Jakub", "Konrad"],
+        "coaches": ["Dorota", "Marek", "Paweł"],
+        "vehicles": [
+            {
+                "name": "Vehicle",
+                "spec": [
+                    ["Dimensions", "— × — cm"],
+                    ["Distance to travel", "— m"],
+                    ["Drive", "Hydraulic Linear Actuator"]
+                ]
+            }
+        ],
+        "cost_limit": "160 $"
+    }
 ]
