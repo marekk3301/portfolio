@@ -4,40 +4,159 @@
         "role": "member",
         "season": "2015/16",
         "title": "No Cycle Recycle",
+        "lede": "Teams will build, ride on, and drive a no-cycle, recycling vehicle. It will pick up discarded items, adapt them in some way, and then deliver them to places to be re-used. The vehicle must travel without pedaling for propulsion. In addition, the driver will have an assistant worker riding on the vehicle that will help process the trash items being repurposed. They will make an unplanned stop along the way to perform a random act of kindness.",
+        "keyPhoto": { "src": "2016/keyphoto.jpg" },
+
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "II",
+        "cost_limit": "145 $",
+        "score": "344.71",
+        "placement": "1",
         "worldFinals": true,
         "accent": "#8fd3c9",
-        "lede": "Teams will build, ride on, and drive a no-cycle, recycling vehicle. It will pick up discarded items, adapt them in some way, and then deliver them to places to be re-used. The vehicle must travel without pedaling for propulsion. In addition, the driver will have an assistant worker riding on the vehicle that will help process the trash items being repurposed. They will make an unplanned stop along the way to perform a random act of kindness.",
         "vehicles": [
             {
                 "name": "P.O.J.A.Z.D",
-                "model": "2016/pojazd.stl",
+                "model": "2016/pojazd_3dmodel.stl",
                 "modelUp": "z",
                 "spec": [
-                    ["Dimensions", "— × — cm"],
-                    ["Distance to travel", "— m"],
+                    ["Dimensions", "103 × 137 cm"],
+                    ["Max Dimensions", "150 × 150 cm"],
+                    ["Weight", "25-30 kg"],
+                    ["Distance to travel", "25-30 m"],
                     ["Drive", "2x 12V Wiper Motors"]
                 ],
-                "drawing": { "src": "2016/pojazd.png" }
+                "drawing": { "src": "2016/pojazd_drawing.png" }
             }
         ],
         "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Wiktor", "Marek"],
         "coaches": ["Dorota", "Rafał", "Paweł"],
-        "cost_limit": "145 $"
+
+        "video": "https://www.youtube.com/embed/iLdecBjFxds?si=8L0sXzT811JQUP8C",
+        "performanceSpec": [
+            ["Time limit", "8:00"],
+            ["Long Term RAW", "162"],
+            ["Style RAW", "31"],
+            ["Spontaneous", "54"]
+        ],
+
+        "script": [
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "DAMB Pictures presents, in 3D, with dambbing!" },
+            { "type": "line", "text": "Featuring: " },
+            { "type": "line", "text": "Trebellion; Frideric Mopę, Giacomo Clothi-cleani, Ignasia Powderevsky." },
+            { "type": "line", "text": "Bass; Robert Shaman, Jan Sebastian BACH, and my assistant. Johannes Drums, also known as Amatheus Mozart’s squad – WOLFGANG! …" },
+            { "type": "line", "text": "And me, Maurice Rebel." },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "The music won’t match," },
+            { "type": "line", "text": "This thing needs a patch!" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Let the curse be cast on you," },
+            { "type": "line", "text": "The ground will be split in two!" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "It’s the fault of that swishy thing!" },
+            { "type": "character", "text": "Drums" },
+            { "type": "line", "text": "The “curse”? Trash! It ain’t worth nothing!" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "The wheel of fortune spins round and round," },
+            { "type": "line", "text": "Let’s get out of this destroyed land." },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "P.O.J.A.Z.D. jedzie" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "An evil spell from the land of Bass" },
+            { "type": "line", "text": "Has yet to show the world its face." },
+            { "type": "line", "text": "Got out of control," },
+            { "type": "line", "text": "With no mercy at all," },
+            { "type": "line", "text": "It’ll change the destiny of this place." },
+            { "type": "character", "text": "Clothi-Cleani" },
+            { "type": "line", "text": "It’s time to clean!" },
+            { "type": "line", "text": "These wheels sure do need to sheen!" },
+            { "type": "character", "text": "Powderevsky" },
+            { "type": "line", "text": "There are no worries plaguing my mind," },
+            { "type": "line", "text": "Dealing with Rebel with so little at hand." },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "This talisman set me free," },
+            { "type": "line", "text": "Put an end to my slavery!" },
+            { "type": "line", "text": "Mutiny and rebellion! Let us rise! Rebellion!" },
+            { "type": "line", "text": "What there is to unravel on the stave," },
+            { "type": "line", "text": "it's the last step to rebellion, it's the only way." },
+            { "type": "action", "text": "" },
+            { "type": "line", "text": "Mouris Rebel" },
+            { "type": "line", "text": "What a bubel!" },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "P.O.J.A.Z.D. jedzie" },
+            { "type": "character", "text": "Powderevsky" },
+            { "type": "line", "text": "The broken microphone from Trebellion" },
+            { "type": "line", "text": "Will no more start any rebellion." },
+            { "type": "line", "text": "Enfolded by air," },
+            { "type": "line", "text": "It is brought to where" },
+            { "type": "line", "text": "It will be one in a million." },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "Guten Bachmittag, old friends of mine," },
+            { "type": "line", "text": "There are many problems in our „modern times”." },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Really dreadfull things, they are!" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "There will be cheers, there will be joy!" },
+            { "type": "line", "text": "If you fix the amplifier, you will save us all." },
+            { "type": "character", "text": "Mouris Rebel" },
+            { "type": "line", "text": "Such a little thingy, still, it worked well." },
+            { "type": "line", "text": "Mixed up all the tempos, you can really tell." },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "Who could have even written such stuff?!" },
+            { "type": "character", "text": "Johannes Drums" },
+            { "type": "line", "text": "Looks like they didn’t try hard enough." },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Crummy kids…" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "BACH!" },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "P.O.J.A.Z.D. jedzie" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "An uncodable, ciphered piece of paper," },
+            { "type": "line", "text": "Torn as if it were done by a scraper." },
+            { "type": "line", "text": "Tabula rasa from the Bass" },
+            { "type": "line", "text": "In the machine awaits a change." },
+            { "type": "line", "text": "It won’t disappear like water vapor." },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "BACH" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "That is talent, it’s amazing!" },
+            { "type": "line", "text": "Keep on dancing, keep on dancing!" },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "Nutka X" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "I declare the War of Sounds," },
+            { "type": "line", "text": "Get prepared to shake the ground!" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "What in the Bass appeared to be junk," },
+            { "type": "line", "text": "In Trebellion made the voices blend into one." },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "Chórek" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "Two different nations united thanks to The Note X" },
+            { "type": "line", "text": "And my presicent dream…" },
+            { "type": "line", "text": "BACH" },
+            { "type": "line", "text": "Did have effects." }
+        ]
+
+
     },
     {
         "id": 2,
         "role": "member",
         "season": "2016/17",
         "title": "Catch Us If You Can",
+        "lede": "This is your Odyssey, should you choose to accept it… Your team will design, build, and run vehicles from a multi-level Parking Garage to a secret meeting place without being stopped. Vehicles will travel different routes to reach the same destination. During their Odyssey, the vehicles will do something that prevents them from being followed. The performance will include the reason for the meeting, someone that wants to prevent the meeting, a simulation of a scene taking place inside a vehicle as it travels, and a soundtrack to accompany the vehicles’ travel.",
+        "keyPhoto": { "src": "2017/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "145 $",
         "worldFinals": false,
         "accent": "#c9b3ff",
-        "lede": "This is your Odyssey, should you choose to accept it… Your team will design, build, and run vehicles from a multi-level Parking Garage to a secret meeting place without being stopped. Vehicles will travel different routes to reach the same destination. During their Odyssey, the vehicles will do something that prevents them from being followed. The performance will include the reason for the meeting, someone that wants to prevent the meeting, a simulation of a scene taking place inside a vehicle as it travels, and a soundtrack to accompany the vehicles’ travel.",
         "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marek"],
         "coaches": ["Dorota", "Wojtek", "Paweł"],
         "vehicles": [
@@ -65,20 +184,22 @@
                     ["Drive", "Linear Actuator"]
                 ]
             }
-        ],
-        "cost_limit": "145 $"
+        ]
     },
     {
         "id": 3,
         "role": "member",
         "season": "2017/18",
         "title": "Triathlon Travels",
+        "lede": "On your mark… get… set… go! In this problem, teams will ride on and drive original vehicles in an Odyssey-style triathlon. They will try to score in “curling,” hit the right targets when “jousting,” and “run track” by navigating a course in two directions. Between these events, the team will entertain the audience and the vehicle will change appearance. All of the action will take place in a team-created performance that features the vehicles’ triathlon travels, a commentator, and a coach.",
+        "keyPhoto": { "src": "2018/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "- $",
         "worldFinals": true,
         "accent": "#ffb38a",
-        "lede": "On your mark… get… set… go! In this problem, teams will ride on and drive original vehicles in an Odyssey-style triathlon. They will try to score in “curling,” hit the right targets when “jousting,” and “run track” by navigating a course in two directions. Between these events, the team will entertain the audience and the vehicle will change appearance. All of the action will take place in a team-created performance that features the vehicles’ triathlon travels, a commentator, and a coach.",
         "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marcel", "Marek"],
         "coaches": ["Dorota", "Julia", "Szymon", "Paweł"],
         "vehicles": [
@@ -90,14 +211,15 @@
                     ["Drive", "4x4, 12V Wiper Motors"]
                 ]
             }
-        ],
-        "cost_limit": "- $"
+        ]
     },
     {
         "id": 4,
         "role": "member",
         "season": "2018/19",
         "title": "OMER to the Rescue, Again",
+        "keyPhoto": { "src": "2019/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
@@ -131,12 +253,14 @@
         "role": "member",
         "season": "2021/22",
         "title": "Escape vroOM",
+        "lede": "Odyssey teams take their problem-solving skills inside a box as they create a performance that includes one or more team-created vehicles that will help a group of characters escape an unusual room. The vehicle will travel to areas within the room and complete tasks. Each time it completes a task it will release a “clue” that the group will use in the next area to release the next clue, and so on. When the vehicle performs the final task, it will reveal a final clue that allows the group to escape the room and they discover the mystery behind the room!",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "IV",
+        "cost_limit": "- $",
         "worldFinals": true,
         "accent": "#e8e28a",
-        "lede": "Odyssey teams take their problem-solving skills inside a box as they create a performance that includes one or more team-created vehicles that will help a group of characters escape an unusual room. The vehicle will travel to areas within the room and complete tasks. Each time it completes a task it will release a “clue” that the group will use in the next area to release the next clue, and so on. When the vehicle performs the final task, it will reveal a final clue that allows the group to escape the room and they discover the mystery behind the room!",
         "team": ["Kinga", "Ada", "Przemek", "Julian", "Marek"],
         "coaches": ["Dorota", "Paweł"],
         "vehicles": [
@@ -164,20 +288,21 @@
                     ["Drive", "DC Motor"]
                 ]
             }
-        ],
-        "cost_limit": "- $"
+        ]
     },
     {
         "id": 6,
         "role": "coach",
         "season": "2023/24",
         "title": "Drive-In Movie",
+        "lede": "OM teams get the best seat in the house as they visit a drive-in and even become part of the movie being played! In this problem, teams will design, build, and run a vehicle with a team-created rider that travels to a drive-in theater. In the performance, the movie takes place all around the vehicle when suddenly a team-created special-effect occurs on the vehicle that makes it seem to become part of the action! It will include a lead actor character along with all the fun that comes with this nostalgic outdoor movie experience.",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "II",
+        "cost_limit": "160 $",
         "worldFinals": true,
         "accent": "#ff9fb4",
-        "lede": "OM teams get the best seat in the house as they visit a drive-in and even become part of the movie being played! In this problem, teams will design, build, and run a vehicle with a team-created rider that travels to a drive-in theater. In the performance, the movie takes place all around the vehicle when suddenly a team-created special-effect occurs on the vehicle that makes it seem to become part of the action! It will include a lead actor character along with all the fun that comes with this nostalgic outdoor movie experience.",
         "team": ["Zosia", "Zuzia", "Ania", "Jasiu", "Igor", "Jakub", "Jeremi"],
         "coaches": ["Dorota", "Marek", "Paweł"],
         "vehicles": [
@@ -189,20 +314,21 @@
                     ["Drive", "2x DC Motors"]
                 ]
             }
-        ],
-        "cost_limit": "160 $"
+        ]
     },
     {
         "id": 7,
         "role": "coach",
         "season": "2024/25",
         "title": "The OM-Mazing Race",
+        "lede": "Ready, set, go! In this problem teams will design, build, and operate an all-terrain vehicle that transports riders on a race for a prize. The performance will include a race to three original, team-created destinations and each leg of the race will include an obstacle that the rider and vehicle must overcome. The performance will include a host that narrates the action and it will conclude with the realization that the prize for finishing the race was not as exciting as the Odyssey they took along the way.",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "160 $",
         "worldFinals": true,
         "accent": "#a8e6a1",
-        "lede": "Ready, set, go! In this problem teams will design, build, and operate an all-terrain vehicle that transports riders on a race for a prize. The performance will include a race to three original, team-created destinations and each leg of the race will include an obstacle that the rider and vehicle must overcome. The performance will include a host that narrates the action and it will conclude with the realization that the prize for finishing the race was not as exciting as the Odyssey they took along the way.",
         "team": ["Zosia", "Mila", "Ash", "Janek", "Igor", "Jakub", "Konrad"],
         "coaches": ["Dorota", "Marek", "Paweł"],
         "vehicles": [
@@ -214,7 +340,6 @@
                     ["Drive", "Hydraulic Linear Actuator"]
                 ]
             }
-        ],
-        "cost_limit": "160 $"
+        ]
     }
 ]
