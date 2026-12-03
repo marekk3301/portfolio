@@ -99,13 +99,7 @@ const PLACEHOLDERS = {
         { type: "character", text: "Character A" },
         { type: "paren", text: "(stepping forward)" },
         { type: "line", text: "[Line of dialogue.]" },
-        { type: "character", text: "Character B" },
-        { type: "line", text: "[Reply. This is where the vehicle's first task is introduced.]" },
         { type: "action", text: "The sheet is pulled away. The vehicle drives to the first mark. [Note any cue the team used for timing.]" },
-        { type: "scene", text: "2. [Location]", num: "2." },
-        { type: "action", text: "[Scene change. How the set was rearranged and by whom.]" },
-        { type: "character", text: "Narrator" },
-        { type: "line", text: "[Line of dialogue.]" },
     ],
     scriptNotes: [
         "Use this column for the story behind the script: where the idea came from, how the plot tied into the problem's required elements, and what changed between rehearsals and the final run.",
