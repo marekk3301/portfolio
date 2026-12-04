@@ -22,14 +22,15 @@
                 "name": "P.O.J.A.Z.D",
                 "model": "2016/pojazd_3dmodel.stl",
                 "modelUp": "z",
+                "drawing": { "src": "2016/pojazd_drawing.png" },
+                "photo": { "src": "2016/pojazd_photo.jpg", "caption": "" },
                 "spec": [
                     ["Dimensions", "103 × 137 cm"],
                     ["Max Dimensions", "150 × 150 cm"],
                     ["Weight", "25-30 kg"],
                     ["Distance to travel", "25-30 m"],
                     ["Drive", "2x 12V Wiper Motors"]
-                ],
-                "drawing": { "src": "2016/pojazd_drawing.png" }
+                ]
             }
         ],
 
@@ -136,7 +137,7 @@
             { "type": "line", "text": "When the skirt is worn," },
             { "type": "line", "text": "the new talent is born." },
             { "type": "character", "text": "Rebel" },
-            { "type": "line", "text": "What was discarded in the Basezone," },
+            { "type": "line", "text": "What was discarded in the Basszone," },
             { "type": "line", "text": "here became the cornerstone." },
             { "type": "scene", "text": "The X note", "num": "" },
             { "type": "action", "text": "The X note" },
@@ -159,7 +160,12 @@
             { "type": "line", "text": "…is our symphonic end." },
             { "type": "scene", "text": "TIIIIMEE", "num": "" }
 
-        ]
+        ],
+        "scriptNotes": [
+            "The story is set in two musical worlds: cheerful, fast-talking Treblezone, land of high tones and a cleaning mania, and dark, slow Basszone, land of low tones and home to the wolf gang \"Amadeus Mozart\".",
+            "Maurice Rebel travels between them, turning what one world threw away into something the other needs. In the end the X Note blends the high and low voices into one, and the two worlds are united."
+        ],
+        "rehearsalPhoto": { "src": "2016/script_photo.jpg" }
 
 
     },
@@ -183,14 +189,19 @@
             {
                 "name": "Robercik",
                 "model": "2017/robert_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/robert_photo.png", "caption": "" },
                 "spec": [
                     ["Max Dimensions", "60 × 60 cm"],
                     ["Distance to travel", "5-6 m"],
-                    ["Drive", "12x Servo motors"]
+                    ["Drive", "9x Servo motors"]
                 ]
             },
             {
                 "name": "Przekładnia",
+                "model": "2017/przekladnia_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/przekladnia_photo.jpg", "caption": "" },
                 "spec": [
                     ["Max Dimensions", "60 × 60 cm"],
                     ["Distance to travel", "5-6 m"],
@@ -200,6 +211,8 @@
             {
                 "name": "Robal",
                 "model": "2017/robal_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/robal_photo.png", "caption": "" },
                 "spec": [
                     ["Max Dimensions", "60 × 60 cm"],
                     ["Distance to travel", "4-5 m"],
