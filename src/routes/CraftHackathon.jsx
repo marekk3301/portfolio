@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../css/CraftHackathon.css';
+import { craftToolUrl } from '../assetPaths';
 
 const toolsData = [
   {
@@ -176,7 +177,7 @@ const CraftHackathon = () => {
 
           <div className="craft-tools__grid">
             {toolsData.map((tool) => {
-              const iconPath = `${process.env.PUBLIC_URL}/galleries/craft_tools/${tool.icon}`;
+              const iconPath = craftToolUrl(tool.icon);
               return (
                 <div key={tool.id} className="craft-tool__card">
                   <div className="craft-tool__icon-wrapper">

@@ -1,11 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
 import './App.css';
 
-import Project from './routes/Project';
-import ProjectList from './routes/ProjectList';
+import HackathonProject from './routes/HackathonProject';
+import HackathonProjectList from './routes/HackathonProjectList';
 import Landing from './routes/Landing';
 import CraftHackathon from './routes/CraftHackathon';
 import WorkshopBoard from './routes/WorkshopBoard';
+import OdysseyList from './routes/OdysseyList';
+import OdysseyProject from './routes/OdysseyProject';
 
 function App() {
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -21,9 +23,11 @@ function App() {
     return (
       <div className="App">
         <Routes>
-           <Route path='/' element={<ProjectList/>} />
-           <Route path='/project/:id' element={<Project />} />
-           <Route path='/main' element={<Landing />} />
+           <Route path='/' element={<Landing />} />
+           <Route path='/hackathons' element={<HackathonProjectList />} />
+           <Route path='/project/:id' element={<HackathonProject />} />
+           <Route path='/odyssey' element={<OdysseyList />} />
+           <Route path='/odyssey/:id' element={<OdysseyProject />} />
            <Route path='/craft' element={<CraftHackathon />} />
            <Route path='/craft-hackathon' element={<CraftHackathon />} />
            <Route path='/craft/board' element={<WorkshopBoard />} />

@@ -73,43 +73,32 @@ portfolio/
 │   ├── CNAME                   # Custom domain mapping (marekk3301.pl)
 │   ├── cicada.ico              # Custom favicon
 │   ├── index.html              # HTML template entrypoint
-│   └── galleries/              # Media and asset directory
-│       ├── awards/             # Award certificates & diplomas (.pdf)
+│   └── assets/                 # Media served by the site
+│       ├── hackathon_galleries/      # Per-project media galleries & videos (<event_id>/)
+│       ├── hackathon_project_icons/  # Icons rendered in the hackathon project grid
 │       ├── event_logos/        # Hackathon event logos (.png, .jpg, .svg)
-│       ├── project_icons/      # Icons rendered in project list grid
-│       └── <event_id>/         # Per-project media galleries & videos
+│       ├── awards/             # Award certificates & diplomas (.pdf)
+│       ├── craft_tools/        # Tool icons for the Craft Hackathon page
+│       ├── odyssey/            # Odyssey of the Mind media, one folder per season end year (2016/ = 2015/16)
+│       └── others/             # Unsorted media
 ├── src/
-│   ├── assets/                 # Structured data & vector assets
-│   │   ├── hackathons.json     # Main data source containing all hackathon entries
-│   │   └── icons/              # Reusable SVG award badges & icons
-│   ├── components/             # Reusable UI presentation components
-│   │   ├── Authors.jsx         # Team attribution and author listing
-│   │   ├── Award.jsx           # SVG badge renderer (1st, 2nd, 3rd, special, etc.)
-│   │   ├── CloseButton.jsx     # Retro back navigation button
-│   │   ├── EventBanner.jsx     # Event logo and linked award badges
-│   │   ├── EventDetails.jsx    # Event metadata (name, duration, location, date)
-│   │   ├── EventInfo.jsx       # Wrapper for EventBanner and EventDetails
-│   │   ├── ExternalLinks.jsx   # List of external URLs (GitHub, Devpost, etc.)
-│   │   ├── FullscreenImage.jsx # Fullscreen modal lightbox for gallery photos
-│   │   ├── Gallery.jsx         # Responsive image gallery grid with modal trigger
-│   │   ├── GalleryItem.jsx     # Individual image thumbnail
-│   │   ├── MediaFrame.jsx      # Multi-format solution display (video, youtube, image)
-│   │   └── ProjectDescription.jsx # Expandable text description component
-│   ├── css/                    # Modular component stylesheets
-│   │   ├── CloseButton.css
-│   │   ├── Event.css
-│   │   ├── Gallery.css
-│   │   ├── Landing.css
-│   │   ├── Lists.css
-│   │   ├── MediaFrame.css
-│   │   ├── Project.css
-│   │   └── ProjectList.css
+│   ├── assets/                 # Structured data
+│   │   ├── hackathons.json     # Hackathon projects
+│   │   ├── odyssey.json        # Odyssey of the Mind seasons
+│   │   └── odysseyPlaceholders.js  # Placeholder content + field reference for Odyssey pages
+│   ├── assetPaths.js           # URL helpers for everything in public/assets
+│   ├── components/             # Reusable UI components (odyssey/ holds the Odyssey page parts)
+│   ├── css/                    # Stylesheets (Index.css = shared theme for Landing & Odyssey)
 │   ├── routes/                 # Top-level route views
-│   │   ├── Landing.jsx         # Main personal landing hub (/main)
-│   │   ├── Project.jsx         # Project detail showcase page (/project/:id)
-│   │   └── ProjectList.jsx     # Main hackathon project grid (/ )
+│   │   ├── HackathonProjectList.jsx  # Hackathon project grid (/)
+│   │   ├── HackathonProject.jsx      # Hackathon project page (/project/:id)
+│   │   ├── Landing.jsx         # Personal landing hub (/main)
+│   │   ├── OdysseyList.jsx     # Odyssey of the Mind seasons (/odyssey)
+│   │   ├── OdysseyProject.jsx  # Odyssey season page (/odyssey/:id)
+│   │   ├── CraftHackathon.jsx  # Craft Hackathon event page (/craft)
+│   │   └── WorkshopBoard.jsx   # Workshop inspirations board (/craft/board)
 │   ├── App.css                 # Global application styles, variables, typography
-│   ├── App.js                  # Route declarations & conditional desktop lock
+│   ├── App.js                  # Route declarations
 │   ├── index.css               # Reset styles & chromatic aberration glitch utilities
 │   └── index.js                # React DOM root entrypoint with HashRouter
 ├── package.json                # Project dependencies and npm scripts
@@ -126,7 +115,7 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
 {
   "id": 1,
   "name": "Project Name",
-  "icon": "icon_filename.svg", // Should be placed in /public/galleries/project_icons
+  "icon": "icon_filename.svg", // Should be placed in /public/assets/hackathon_project_icons
   "solution": "https://www.youtube.com/embed/XXXXXX",
   "solution_display_type": "youtube",
   "description": "Comprehensive narrative explaining the problem, solution, tech stack, and experience.",
@@ -138,14 +127,10 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
     "location": "City, Country or Online",
     "duration": 24,
     "awards": [1, "special"],
-    "certificate": "certificate_file.pdf" // Should be placed in /public/galleries/awards
+    "certificate": "certificate_file.pdf" // Should be placed in /public/assets/awards
   },
   "team": "Teammate One, Teammate Two, ...",
-  "gallery": [
-    "gallery_folder_name", // Should be created in /public/galleries
-    "image_1.jpg", // Should be placed in /public/galleries/gallery_folder_name
-    "image_2.jpg"
-  ],
+  "gallery": "gallery_folder_name", // Folder in /public/assets/hackathon_galleries; photos load automatically
   "links": {
     "GitHub": "https://github.com/...",
     "Devpost": "https://devpost.com/...",
@@ -160,20 +145,20 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
 | :--- | :--- | :--- |
 | `id` | `number` | Unique identifier matching the URL parameter `#/project/:id`. |
 | `name` | `string` | Title of the hackathon project. |
-| `icon` | `string` | Filename inside `public/galleries/project_icons/` (defaults to `generic.svg` if empty). |
+| `icon` | `string` | Filename inside `public/assets/hackathon_project_icons/` (defaults to `generic.svg` if empty). |
 | `solution` | `string` | URL or relative path to solution media. Supports YouTube embed URLs, relative video paths, or image URLs. |
 | `solution_display_type` | `string` | Display modality: `"youtube"` \| `"video"` \| `"image"` \| `"none"`. |
 | `description` | `string` | Full textual description of the project and hackathon story. |
-| `event.logo` | `string` | Logo filename inside `public/galleries/event_logos/`. |
+| `event.logo` | `string` | Logo filename inside `public/assets/event_logos/`. |
 | `event.name` | `string` | Name of the hackathon event. |
 | `event.type` | `string` | Event category (e.g., `programming`, `gamedev`, `musicjam`, etc.). |
 | `event.date` | `string` | Event date in `DD-MM-YYYY` format (automatically formatted with dots). |
 | `event.location` | `string` | Venue / city or `"Online"`. |
 | `event.duration` | `number` | Hackathon length in hours (e.g., `24`, `48`). |
 | `event.awards` | `array` | Array of placement badges: `1`, `2`, `3`, `"special"`, `"community"`, `"trophy"`. |
-| `event.certificate` | `string` | Certificate PDF filename inside `public/galleries/awards/` (or `""` if none). |
+| `event.certificate` | `string` | Certificate PDF filename inside `public/assets/awards/` (or `""` if none). |
 | `team` | `string` | Comma-separated list of teammates (Marek Kudła is appended automatically). |
-| `gallery` | `array` | First element is the subdirectory name in `public/galleries/`, followed by image filenames. |
+| `gallery` | `string` \| `array` | Folder name in `public/assets/hackathon_galleries/`: every photo named `<folder>-<number>.jpg/png/webp/gif/avif` is shown, in number order. Files named any other way (e.g. `_<folder>-9.jpg`) are skipped. Or an array `[folder, "a.jpg", "b.jpg"]` to list exact files, or `[]` for no gallery. |
 | `links` | `object` | Key-value dictionary of link labels and destination URLs. |
 
 ---
@@ -183,10 +168,10 @@ All project content is driven by `src/assets/hackathons.json`. Each entry adhere
 To add a new project to the portfolio:
 
 1. **Add Static Media Assets:**
-   - Place project icon in `public/galleries/project_icons/<icon_name>.svg` (or `.png`).
-   - Place event logo in `public/galleries/event_logos/<logo_name>.png`.
-   - Place any certificates in `public/galleries/awards/<cert_name>.pdf`.
-   - Create a directory `public/galleries/<project_folder>/` and add gallery photos.
+   - Place project icon in `public/assets/hackathon_project_icons/<icon_name>.svg` (or `.png`).
+   - Place event logo in `public/assets/event_logos/<logo_name>.png`.
+   - Place any certificates in `public/assets/awards/<cert_name>.pdf`.
+   - Create a directory `public/assets/hackathon_galleries/<project_folder>/` and add gallery photos named `<project_folder>-1.jpg`, `<project_folder>-2.jpg`, … `scripts/galleries.js` indexes them into `src/assets/galleryIndex.json` (generated, not committed) before `npm start` and `npm run build`; restart `npm start` after adding photos.
 2. **Update Dataset:**
    - Open `src/assets/hackathons.json`.
    - Append a new JSON entry with an incremented `id` following the schema above.
@@ -200,35 +185,32 @@ To add a new project to the portfolio:
 ```mermaid
 graph TD
     App[App.js] --> Router{React Router}
-    Router -->|/| ProjectList[ProjectList.jsx]
-    Router -->|/project/:id| Project[Project.jsx]
+    Router -->|/| HackathonProjectList[HackathonProjectList.jsx]
+    Router -->|/project/:id| HackathonProject[HackathonProject.jsx]
     Router -->|/main| Landing[Landing.jsx]
     Router -->|/craft| CraftHackathon[CraftHackathon.jsx]
 
-    Project --> MediaFrame[MediaFrame.jsx]
-    Project --> ProjectDescription[ProjectDescription.jsx]
-    Project --> EventInfo[EventInfo.jsx]
-    Project --> ExternalLinks[ExternalLinks.jsx]
-    Project --> Authors[Authors.jsx]
-    Project --> Gallery[Gallery.jsx]
-    Project --> CloseButton[CloseButton.jsx]
+    Router -->|/odyssey| OdysseyList[OdysseyList.jsx]
+    Router -->|/odyssey/:id| OdysseyProject[OdysseyProject.jsx]
 
-    EventInfo --> EventBanner[EventBanner.jsx]
-    EventInfo --> EventDetails[EventDetails.jsx]
-    EventBanner --> Award[Award.jsx]
-
-    Gallery --> GalleryItem[GalleryItem.jsx]
+    HackathonProject --> Topbar[Topbar.jsx]
+    HackathonProject --> MediaFrame[MediaFrame.jsx]
+    HackathonProject --> Award[Award.jsx]
+    HackathonProject --> Gallery[Gallery.jsx]
     Gallery --> FullscreenImage[FullscreenImage.jsx]
+    OdysseyList --> Topbar
+    OdysseyProject --> Topbar
 ```
 
 - **`App.js`**: Top-level route definitions (`/`, `/project/:id`, `/main`, `/craft`). Includes an optional `desktopLock` flag to toggle under-construction states.
-- **`ProjectList.jsx`**: Renders the dynamic icon matrix by iterating through `hackathons.json`.
-- **`Project.jsx`**: Dynamically matches `:id` with `hackathons.json` to hydrate the detailed view.
+- **`HackathonProjectList.jsx`**: Renders the dynamic icon matrix by iterating through `hackathons.json`.
+- **`HackathonProject.jsx`**: Dynamically matches `:id` with `hackathons.json` to hydrate the detailed view.
 - **`CraftHackathon.jsx`**: Dedicated invite & information landing page for the upcoming 12.09.2026 Craft Hackathon with interactive tool arsenal hover cards, timeline, FAQs, and RSVP.
-- **`MediaFrame.jsx`**: Polymorphic media player switching between `<iframe>` (YouTube), `<video>` (local MP4), and `<img>`.
-- **`Award.jsx`**: Inline SVG rendering engine supporting custom colored badges for podium placements (`1`, `2`, `3`), special recognitions, and community trophies.
-- **`Gallery.jsx` & `FullscreenImage.jsx`**: Responsive gallery with React state-driven lightbox overlay for distraction-free viewing.
-- **`CloseButton.jsx`**: Custom styled return button providing effortless return navigation to the project grid.
+- **`Topbar.jsx`**: Esc key button and breadcrumbs for the sub-pages; pressing Escape goes back.
+- **`MediaFrame.jsx`**: Shows the project's result as an `<iframe>` (YouTube), `<video>` (local MP4) or `<img>`.
+- **`Award.jsx`**: Inline SVG badges for podium placements (`1`, `2`, `3`), special and community awards, drawn in the current text colour so they follow the theme. Any other value is shown as text.
+- **`Gallery.jsx` & `FullscreenImage.jsx`**: Square thumbnail grid with a fullscreen photo overlay (click, Escape or the browser's Back button closes it).
+- **`useIndexTheme.js`**: Dark / light theme shared by the Landing, Odyssey and hackathon pages, stored in `localStorage`; dark is the default.
 
 ---
 
@@ -250,8 +232,8 @@ The signature visual style is achieved with native CSS drop-shadow filters simul
 ```
 
 ### Responsive Design
-- **Mobile First (`< 1024px`)**: Compact 3-column project grid with single-column vertical project details.
-- **Desktop (`>= 1024px`)**: Auto-fitting icon grid (`repeat(auto-fit, minmax(90px, 1fr))`) and 2-column project split view (Media + Description on top, Details + Gallery on bottom).
+- **Project list**: compact 3-column icon grid on mobile, auto-fitting grid (`repeat(auto-fit, minmax(90px, 1fr))`) from 1024px.
+- **Project page**: same layout as the Odyssey pages (shared styles in `Index.css`): a hero with the description, facts and team next to the project's media, then links and the gallery. Below 860px everything stacks in one column.
 
 ---
 

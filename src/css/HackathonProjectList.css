@@ -1,0 +1,85 @@
+/* Esc + breadcrumbs float over the centred icon grid, using the same padding and
+   1040px .wrap column as the other sub-pages (see .sub in Index.css) */
+.hk-list { position: relative; }
+.hk-list .list__head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.hk-list .list__head .wrap { max-width: 1040px; margin: 0 auto; }
+.hk-list .topbar { margin: 0; }
+
+.list__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+}
+
+.list__mask {
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    /* room for the hover lift and the focus outline, so they aren't clipped */
+    padding: 8px;
+}
+
+.list__mask::-webkit-scrollbar {
+    display: none;
+}
+
+.project__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(60px, 1fr));
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+}
+
+
+.project__icon {
+    list-style: none;
+    width: 60px;
+    height: 60px;
+}
+
+.project__icon a {
+    display: block;
+    transition: transform .35s var(--ease);
+}
+
+.project__icon a:hover,
+.project__icon a:focus-visible {
+    transform: scale(1.08);
+}
+
+/* Light theme: the whole glitched icon is inverted, so the icon turns dark
+   and the orange/blue shadows flip to their opposites */
+.hk-list[data-theme="light"] .project__icon img {
+    filter: blur(0.5px) drop-shadow(-2px 0 2px rgba(238, 107, 37, 45%)) drop-shadow(2px 0 2px rgba(34, 101, 203, 85%)) invert(1);
+}
+
+
+@media (min-width: 1024px) {
+    .project__list {
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        max-width: 60vw;
+        gap: 30px;
+    }
+
+    .project__icon,
+    .project__icon img {
+        width: 90px;
+        height: 90px;
+    }
+}

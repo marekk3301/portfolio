@@ -41,7 +41,7 @@
             "certificate": "musicjam20.pdf"
         },
         "team": "Kinga Marszałkowska",
-        "gallery": ["musicjam20", "musicjam20-1.png", "musicjam20-2.png", "musicjam20-3.png", "musicjam20-4.png", "musicjam20-5.png", "musicjam20-6.png"],
+        "gallery": "musicjam20",
         "links": {
             "Event Website": "https://musicjam.pl/"
         }
@@ -64,7 +64,7 @@
             "certificate": ""
         },
         "team": "Ada Pleszewska, Kinga Marszałkowska, Przemysław Kvapil, Julian Zdunek",
-        "gallery": ["alexa20", "alexa20-1.jpg", "alexa20-2.jpg", "alexa20-3.jpg", "alexa20-4.png"],
+        "gallery": "alexa20",
         "links": {
             "Presentation": "https://drive.google.com/file/d/1ySHdXwxGKaDmu_9DVvxxX01O3phdTOTc/view?usp=drive_link",
             "Task": "https://innovation-amazon.com/#task",
@@ -90,7 +90,7 @@
             "certificate": ""
         },
         "team": "Kinga Marszałkowska",
-        "gallery": ["bitehack21", "bitehack21-1.png", "bitehack21-2.jpg", "bitehack21-3.jpg", "bitehack21-4.jpg", "bitehack21-5.JPG"],
+        "gallery": "bitehack21",
         "links": {
             "Github Source": "https://github.com/kinga-marszalkowska/gyro_glove",
             "Facebook Event": "https://www.facebook.com/events/3836074446416897",
@@ -115,7 +115,7 @@
             "certificate": ""
         },
         "team": "Marta Kudła, Kinga Marszałkowska",
-        "gallery": ["kombajn21", "kombajn21-1.jpg", "kombajn21-2.jpg", "kombajn21-3.png", "kombajn21-4.png", "kombajn21-5.png", "kombajn21-6.png", "kombajn21-7.png", "kombajn21-8.png", "kombajn21-9.png", "kombajn21-10.png"],
+        "gallery": "kombajn21",
         "links": {
             "Repository": "https://drive.google.com/file/d/1tbgvBZe7ZaeoK5PbYvlHlXABZoXRO6RT/view",
             "Global Game Jam Entry": "https://v3.globalgamejam.org/2021/games/alan-turings-puzzle-2",
@@ -140,7 +140,7 @@
             "certificate": ""
         },
         "team": "Kinga Marszałkowska",
-        "gallery": ["animaton21", "animaton21-1.jpg", "animaton21-2.JPG", "animaton21-3.JPG", "animaton21-4.jpg", "animaton21-5.JPG", "animaton21-6.jpg", "animaton21-7.jpg", "animaton21-8.JPG"],
+        "gallery": "animaton21",
         "links": {
             "My Drone Footage": "https://fb.watch/tEWKhHhrx-/",
             "Facebook Event": "https://www.facebook.com/events/328137005595966/?active_tab=discussion",
@@ -216,7 +216,7 @@
             "certificate": "bitehack22.pdf"
         },
         "team": "Kinga Marszałkowska, Antoni Ulenberg",
-        "gallery": ["bitehack22", "bitehack22-1.jpg", "bitehack22-2.jpg", "bitehack22-3.jpg", "bitehack22-4.jpg", "bitehack22-5.jpg", "bitehack22-6.jpg", "bitehack22-7.jpg", "bitehack22-8.png"],
+        "gallery": "bitehack22",
         "links": {
             "Github Source": "https://github.com/kinga-marszalkowska/bitehack2022",
             "Facebook Event": "https://www.facebook.com/events/217943793798492",
@@ -315,7 +315,7 @@
             "certificate": ""
         },
         "team": "Marta Kudła",
-        "gallery": ["musicjam22", "musicjam22-1.jpg", "musicjam22-2.jpg", "musicjam22-3.png", "musicjam22-4.png", "musicjam22-5.jpg", "musicjam22-6.jpg", "musicjam22-7.jpg"],
+        "gallery": "musicjam22",
         "links": {
             "Facebook Event": "https://www.facebook.com/events/432105035698694/",
             "Event Website": "https://musicjam.pl/"
@@ -339,7 +339,7 @@
             "certificate": ""
         },
         "team": "Sylwia Banasiuk, Kinga Marszałkowska, Mariusz Banasiuk",
-        "gallery": ["gamejam23", "gamejam23-1.jpg", "gamejam23-2.jpg", "gamejam23-3.jpg", "gamejam23-4.jpg"],
+        "gallery": "gamejam23",
         "links": {
             "Game": "https://superbanan.itch.io/space-sprouts",
             "Global Game Jam Entry": "https://v3.globalgamejam.org/2023/games/roots-5",
@@ -392,7 +392,7 @@
             "certificate": ""
         },
         "team": "Sylwia Puzio, Kinga Marszałkowska",
-        "gallery": ["hack4change23", "hack4change23-1.jpg", "hack4change23-2.jpg", "hack4change23-3.jpg", "hack4change23-4.png", "hack4change23-5.jpg"],
+        "gallery": "hack4change23",
         "links": {
             "Figma Prototype": "https://www.figma.com/design/pYwerDw9IdIFeSQe13AgS9/Untitled?node-id=0-1&m=dev&t=JRttK3bxIn3lfEBI-1",
             "Presentation": "https://docs.google.com/presentation/d/1avFgakfPxo8V9GpCxn-msSU09-KY2q9R7P6gGdF_JeM/edit?usp=sharing",
@@ -417,7 +417,7 @@
             "certificate": ""
         },
         "team": "Kinga Marszałkowska",
-        "gallery": ["hackyeah23", "hackyeah23-1.jpg", "hackyeah23-2.jpg", "hackyeah23-3.jpg", "hackyeah23-4.jpg", "hackyeah23-5.jpg", "hackyeah23-6.jpg", "hackyeah23-7.jpg", "hackyeah23-8.jpg", "hackyeah23-9.png"],
+        "gallery": "hackyeah23",
         "links": {
             "Github Source": "https://github.com/kinga-marszalkowska/QuantumBrainArt",
             "Facebook Event": "https://www.facebook.com/events/640290104530823",
@@ -442,7 +442,7 @@
             "certificate": ""
         },
         "team": "Agata Dobrzyniewicz, Weronika Schlahs, Michał Majerowski",
-        "gallery": ["gamejam24", "gamejam24-1.jpg", "gamejam24-2.jpg", "gamejam24-3.jpg", "gamejam24-4.jpg", "gamejam24-5.jpg", "gamejam24-6.jpg", "gamejam24-7.jpg", "gamejam24-8.jpg", "gamejam24-9.jpg", "gamejam24-10.jpg", "gamejam24-11.jpg", "gamejam24-12.jpg"],
+        "gallery": "gamejam24",
         "links": {
             "Game": "https://marekk3301.itch.io/peekaboo",
             "Github Source": "https://github.com/marekk3301/gamejam2024",
@@ -468,7 +468,7 @@
             "certificate": ""
         },
         "team": "Agata Dobrzyniewicz, Mariia Kurshakova, Kinga Wajda, Sylwia Puzio",
-        "gallery": ["hack4change24", "hack4change24-1.jpg", "hack4change24-2.jpg", "hack4change24-3.jpg", "hack4change24-4.jpg", "hack4change24-5.jpg", "hack4change24-6.jpg", "hack4change24-7.jpg", "hack4change24-8.jpg", "hack4change24-9.jpg", "hack4change24-10.jpg", "hack4change24-11.jpg", "hack4change24-12.jpg", "hack4change24-13.jpg", "hack4change24-14.jpg", "hack4change24-15.jpg", "hack4change24-16.jpg", "hack4change24-17.jpg", "hack4change24-18.jpg", "hack4change24-19.jpg", "hack4change24-20.jpg"],
+        "gallery": "hack4change24",
         "links": {
             "App Demo": "https://marekk3301.github.io/hack4change2024",
             "Figma Prototype": "https://www.figma.com/design/YMIsjgIqBadcaAiDK0Y47e/Untitled?node-id=0-1&m=dev",
@@ -498,7 +498,7 @@
             "certificate": "animaton24.pdf"
         },
         "team": "Sylwia Puzio, Aleksandra Krupińska",
-        "gallery": ["animaton24", "animaton24-1.jpg", "animaton24-2.jpg", "animaton24-3.jpg", "animaton24-4.jpg", "animaton24-5.jpg", "animaton24-6.jpg", "animaton24-7.jpg", "animaton24-8.jpg", "animaton24-9.jpg", "animaton24-10.jpg", "animaton24-11.jpg", "animaton24-12.jpg", "animaton24-13.jpg", "animaton24-14.jpg", "animaton24-15.jpg", "animaton24-16.jpg", "animaton24-17.jpg", "animaton24-18.jpg", "animaton24-19.jpg", "animaton24-20.jpg"],
+        "gallery": "animaton24",
         "links": {
             "Github Source": "https://github.com/Sylwiapp/AR_top_project_ever",
             "Facebook Event": "https://www.facebook.com/events/1145422409910543",
@@ -549,7 +549,7 @@
             "certificate": "hackyeah24.pdf"
         },
         "team": "Kinga Nowak, Magda Kowalska, Krzysztof Bański, Michał Cieśla, Kamil Butryn",
-        "gallery": ["hackyeah24", "hackyeah24-1.jpg", "hackyeah24-2.jpg", "hackyeah24-3.jpg", "hackyeah24-4.jpg", "hackyeah24-5.jpg", "hackyeah24-6.jpg", "hackyeah24-7.jpg", "hackyeah24-8.jpg", "hackyeah24-9.png", "hackyeah24-10.jpg", "hackyeah24-11.jpg", "hackyeah24-12.jpg", "hackyeah24-13.jpg", "hackyeah24-14.jpg"],
+        "gallery": "hackyeah24",
         "links": {
             "Game": "https://kosmik123.itch.io/lemur-defense",
             "Challenge Entry": "https://challengerocket.com/hackyeah-2024/works/le-mur-8e98e8#go-pagecontent",
@@ -578,7 +578,7 @@
             "certificate": ""
         },
         "team": "Kinga Marszałkowska, Sylwia Bujak",
-        "gallery": ["spaceapps24", "spaceapps24-1.jpg", "spaceapps24-2.jpg", "spaceapps24-3.jpg"],
+        "gallery": "spaceapps24",
         "links": {
             "Game": "https://marekk3301.itch.io/kardashev-game",
             "Github Source": "https://github.com/marekk3301/Kardashev-NASA-Space-Apps-2024",
@@ -606,7 +606,7 @@
             "certificate": ""
         },
         "team": "Kinga Nowak, Magda Kowalska, Madzia Gancarek, Krzysztof Bański, Kamil Butryn, Szymon Konieczny",
-        "gallery": ["steelworks24", "steelworks24-1.jpg", "steelworks24-2.jpg", "steelworks24-3.jpg", "steelworks24-4.jpg", "steelworks24-5.jpg", "steelworks24-6.jpg", "steelworks24-7.jpg", "steelworks24-8.jpg"],
+        "gallery": "steelworks24",
         "links": {
             "Game": "https://marekk3301.itch.io/broken-by-choice",
             "Event Website": "https://nck.krakow.pl/steelworks-jam-iii/",
@@ -632,7 +632,7 @@
             "certificate": ""
         },
         "team": "Antoni Ulenberg",
-        "gallery": ["bitehack24", "bitehack24-1.jpg", "bitehack24-2.jpg", "bitehack24-3.jpg", "bitehack24-4.jpg", "bitehack24-5.jpg", "bitehack24-6.jpg", "bitehack24-7.jpg", "bitehack24-8.jpg", "bitehack24-9.jpg", "bitehack24-10.jpg", "bitehack24-11.jpg", "bitehack24-12.jpg"],
+        "gallery": "bitehack24",
         "links": {
             "Facebook Page": "https://www.facebook.com/BEST.BITEhack",
             "Event Website": "https://bitehack.best.krakow.pl/"
@@ -656,7 +656,7 @@
             "certificate": ""
         },
         "team": "Agata Dobrzyniewicz",
-        "gallery": ["gamejam25", "gamejam25-1.png", "gamejam25-2.jpg", "gamejam25-3.jpg", "gamejam25-4.jpg", "gamejam25-5.jpg", "gamejam25-6.jpg", "gamejam25-7.jpg", "gamejam25-8.jpg", "gamejam25-9.jpg", "gamejam25-10.jpg", "gamejam25-11.jpg", "gamejam25-12.jpg", "gamejam25-13.jpg", "gamejam25-14.jpg", "gamejam25-15.jpg"],
+        "gallery": "gamejam25",
         "links": {
             "Game": "https://marekk3301.github.io/speechBubbleGame/",
             "Global Game Jam Entry": "https://globalgamejam.org/games/2025/speechbubble-3",
@@ -684,7 +684,7 @@
             "certificate": "rerenesans25.pdf"
         },
         "team": "Agata Dobrzyniewicz, Mateusz Grencel",
-        "gallery": ["rerenesans25", "rerenesans25-1.png", "rerenesans25-2.png", "rerenesans25-3.png", "rerenesans25-4.jpg", "rerenesans25-5.jpg", "rerenesans25-6.jpg", "rerenesans25-7.jpg", "rerenesans25-8.jpg", "rerenesans25-9.jpg", "rerenesans25-10.jpg", "rerenesans25-11.jpg", "rerenesans25-12.jpg", "rerenesans25-13.jpg", "rerenesans25-14.jpg", "rerenesans25-15.jpg", "rerenesans25-16.jpg", "rerenesans25-17.jpg", "rerenesans25-18.jpg"],
+        "gallery": "rerenesans25",
         "links": {
             "Presentation": "https://www.youtube.com/live/Aa0GkLbIiII?t=4860",
             "Awards Announcement": "https://www.youtube.com/live/Aa0GkLbIiII?t=8868",
@@ -739,7 +739,7 @@
             "certificate": "bkihack25.pdf"
         }, 
         "team": "Sylwia Puzio, Katarzyna Zawiasińska, Marcin Gesek, Jan Kamiński",
-        "gallery": ["bkihack25", "bkihack25-1.jpg", "bkihack25-2.jpg", "bkihack25-3.jpg", "bkihack25-4.jpg", "bkihack25-5.jpg", "bkihack25-6.jpg", "bkihack25-7.jpg", "bkihack25-8.jpg"],
+        "gallery": "bkihack25",
         "links": {
             "Github Source": "https://github.com/jasi306/PrzeinaczAI",
             "Canva Presentation": "https://www.canva.com/design/DAG2zE72Hv0/nBuv_OzdjyE3sglOOhIW_w/view?utm_content=DAG2zE72Hv0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h116473b34d",
@@ -767,7 +767,7 @@
             "certificate": "musicjam25.pdf"
         },
         "team": "Ada Pleszewska, Mariia Krykun, Przemysław Kvapil, Natan Tułodziecki",
-        "gallery": ["musicjam25", "musicjam25-1.png", "musicjam25-2.jpg", "musicjam25-3.png", "musicjam25-4.png", "musicjam25-5.png", "musicjam25-6.png", "musicjam25-7.png", "musicjam25-8.png", "musicjam25-9.jpg", "musicjam25-10.jpg", "musicjam25-11.jpg", "musicjam25-12.jpg", "musicjam25-13.jpg", "musicjam25-14.jpg"],
+        "gallery": "musicjam25",
         "links": {
             "Event Website": "https://www.musicjam.pl/"
         }
@@ -789,7 +789,7 @@
             "certificate": ""
         },
         "team": "Katarzyna Zawiasińska, Klaudia Nosal, Jan Kamiński, Piotr Górski",
-        "gallery": ["hacknation25", "hacknation25-1.png", "hacknation25-2.png", "hacknation25-3.jpg", "hacknation25-4.jpg", "hacknation25-5.jpg", "hacknation25-6.jpg", "hacknation25-7.jpg", "hacknation25-8.jpg", "hacknation25-9.jpg", "hacknation25-10.jpg", "hacknation25-11.jpg", "hacknation25-12.jpg", "hacknation25-13.jpg"],
+        "gallery": "hacknation25",
         "links": {
             "Facebook Event": "https://www.facebook.com/HackNationPL",
             "Event Website": "https://hacknation.pl/",

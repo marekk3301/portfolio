@@ -1,0 +1,56 @@
+/* Hackathon project page: hero with the project's result, links and gallery.
+   Theme tokens and the shared sub-page pieces (topbar, hero, facts, section headings) live in Index.css. */
+
+.hk .pj-hero--solo { grid-template-columns: minmax(0, 1fr); }
+.hk .pj-hero--solo .pj-lede { max-width: 64ch; }
+.hk .pj-kicker { flex-wrap: wrap; }
+
+/* event logos are mostly white artwork, so they sit on a dark plate (invisible in dark mode) */
+.hk .event-logo { display: inline-grid; place-items: center; height: 44px; padding: 8px 12px; background: var(--screen); }
+.hk .event-logo img { display: block; width: auto; height: auto; max-height: 28px; max-width: 150px; }
+
+/* event name gets a full row: names can be long, and the logo above usually is just the name */
+.hk .facts .facts-wide { grid-column: 1 / -1; }
+
+/* awards in the facts list; they link to the certificate when there is one */
+.hk .facts .awards { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px 6px; }
+.hk .award { display: grid; place-items: center; }
+.hk .award svg { display: block; width: 30px; height: 30px; }
+.hk .award--text { text-align: right; }
+.hk .awards a { transition: opacity .2s; }
+.hk .awards a:hover { opacity: .65; }
+
+/* the project's result: image, video or YouTube embed */
+.hk .media { position: relative; min-width: 0; }
+.hk .media img, .hk .media video { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+.hk .media--screen { background: var(--screen); }
+.hk .media--embed { aspect-ratio: 16/9; }
+.hk .media--embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* links */
+.hk .links { list-style: none; margin: 0; padding: 0; }
+.hk .link-row { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.hk .link-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.hk .link-row:hover::after, .hk .link-row:focus-visible::after { transform: scaleX(1); }
+.hk .link-row:hover .fill, .hk .link-row:focus-visible .fill { background-size: 100% 100%; color: var(--bg); }
+.hk .link-row:focus-visible { outline: none; }
+.hk .link-t { font-size: 18px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+.hk .link-row .mono { white-space: nowrap; }
+
+/* gallery: square thumbnails, brackets lock on to the one under the pointer */
+.hk .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.hk .shot { position: relative; display: block; aspect-ratio: 1; padding: 0; border: 0; background: var(--screen); cursor: zoom-in; }
+.hk .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hk .shot .frame { opacity: 0; transition: inset .5s var(--ease), opacity .3s; }
+.hk .shot:hover .frame, .hk .shot:focus-visible .frame { opacity: 1; inset: -6px; }
+.hk .shot:hover .frame i, .hk .shot:focus-visible .frame i { width: 10%; height: 10%; }
+.hk .shot:focus-visible { outline: none; }
+
+/* fullscreen photo: click or Esc closes it */
+.hk .lightbox { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: rgba(3, 4, 5, .94); cursor: zoom-out; }
+.hk .lightbox img { display: block; width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); }
+
+@media (max-width: 860px) {
+  .hk .link-t { font-size: 16px; }
+  .hk .gallery { gap: 10px; }
+}

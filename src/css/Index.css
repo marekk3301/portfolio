@@ -1,0 +1,134 @@
+/* Shared tokens and base styles for the index-style pages (Landing, Odyssey of the Mind, hackathons).
+   Everything is scoped to .idx so the other pages (Craft Hackathon) keep their own styles.
+   Theme: dark by default, light when data-theme="light". */
+
+/* Variable font (100..900) so font-weight animates smoothly instead of snapping between static weights */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Courier+Prime:wght@400;700&display=swap');
+
+.idx {
+  --bg: #050607;
+  --fg: #eceef1;
+  --dim: #767c85;
+  --line: #2a2e34;
+  --screen: #030405;      /* hologram viewer / video are physical displays: dark in both themes */
+  --screen-fg: #dfe6ea;
+  --screen-dim: #8a949b;
+  --paper: #ebeae6;       /* script page */
+  --ink: #141414;
+  /* ArUco stays true black/white in both themes so a camera can read it */
+  --tag-black: #000000;
+  --tag-white: #ffffff;
+  --accent: #8fd3c9;
+  --font-display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-script: "Courier Prime", "Courier New", Courier, monospace;
+  --ease: cubic-bezier(.65, 0, .35, 1);
+  color-scheme: dark;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background .4s ease, color .4s ease;
+}
+/* Always reserve the scrollbar's space, so centred columns sit in the same place
+   on pages that scroll and pages that don't (e.g. Esc on the hackathon list vs a project) */
+html:has(.idx) { scrollbar-gutter: stable; }
+
+.idx[data-theme="light"] { --bg: #b5bac0; --fg: #090b0d; --dim: #4c535b; --line: #979da5; color-scheme: light; }
+
+.idx * { box-sizing: border-box; }
+.idx a { color: inherit; text-decoration: none; }
+.idx button { font: inherit; color: inherit; }
+.idx h1, .idx h2, .idx h3, .idx h4 { margin: 0; text-wrap: balance; }
+.idx p { margin: 0; font-size: inherit; }
+.idx :focus-visible { outline: 1px dashed var(--fg); outline-offset: 4px; }
+
+.idx .mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.idx .dim { color: var(--dim); }
+
+/* bracket frame: corner marks that step outward on hover, like a target locking on.
+   Each page decides what triggers it (.frame-on below, or its own :hover rules). */
+.idx .frame { position: absolute; inset: 0; pointer-events: none; z-index: 1; transition: inset .5s var(--ease); }
+.idx .frame i { position: absolute; width: 18%; height: 18%; border: 0 solid var(--fg); transition: width .5s var(--ease), height .5s var(--ease); }
+.idx .frame i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.idx .frame i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.idx .frame i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.idx .frame i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.idx .frame-on .frame { inset: -6px; }
+.idx .frame-on .frame i { width: 10%; height: 10%; }
+
+/* title bar that fills with the foreground colour on hover */
+.idx .fill {
+  padding: 4px 9px;
+  margin: -4px -9px;
+  background: linear-gradient(var(--fg), var(--fg)) no-repeat left / 0% 100%;
+  transition: background-size .45s var(--ease), color .3s .1s;
+}
+
+.idx .fill-on .fill { background-size: 100% 100%; color: var(--bg); }
+
+/* loading spinner (LoadingImage): centred in the nearest positioned parent, which sits on a dark screen in both themes */
+.idx .spinner {
+  position: absolute; top: 50%; left: 50%;
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border: 1.5px solid rgba(223, 230, 234, .18); border-top-color: var(--screen-fg); border-radius: 50%;
+  animation: idx-spin .8s linear infinite;
+  pointer-events: none;
+}
+@keyframes idx-spin { to { transform: rotate(360deg); } }
+.idx .img-load { opacity: 0; transition: opacity .4s ease; }
+.idx .img-load.is-loaded { opacity: 1; }
+
+/* theme switch */
+.idx .seg { display: inline-flex; border: 1px solid var(--fg); }
+.idx .seg button { background: none; border: 0; padding: 7px 10px; cursor: pointer; }
+.idx .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* ---------- sub-pages (Odyssey, hackathon projects): Esc + breadcrumbs, hero, section headings ---------- */
+.sub {
+  padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.sub .wrap { max-width: 1040px; margin: 0 auto; }
+
+.idx .topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+.idx .esc {
+  display: inline-grid; place-items: center; width: 46px; height: 40px;
+  border: 1.5px solid var(--fg); border-bottom-width: 4px; border-radius: 7px;
+  font-family: var(--font-mono); font-size: 12px;
+  transition: transform .15s, border-bottom-width .15s;
+}
+.idx .esc:hover { transform: translateY(1px); }
+.idx .esc:active { transform: translateY(3px); border-bottom-width: 1.5px; }
+.idx .crumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.idx .crumbs a:hover { color: var(--fg); }
+
+/* colour swatch */
+.sub .sw { display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--c); vertical-align: 0; }
+
+.sub .pj-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.sub .pj-kicker { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.sub .pj-title { font-size: clamp(40px, 6.4vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: .92; }
+.sub .pj-lede { margin-top: 22px; max-width: 48ch; color: var(--dim); font-size: 16px; }
+.sub .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 32px 0 0; }
+.sub .facts div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sub .facts dt { color: var(--dim); }
+.sub .facts dd { margin: 0; text-align: right; }
+.sub .people { display: grid; gap: 10px; margin: 24px 0 0; }
+.sub .people div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.sub .people dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+.sub .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--fg); padding-bottom: 10px; margin: 72px 0 28px; }
+.sub .sec-h h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+
+@media (max-width: 860px) {
+  .sub .pj-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) { .idx, .idx * { transition: none !important; } }

@@ -1,0 +1,135 @@
+/*
+  Placeholder content for Odyssey of the Mind project pages.
+
+  Every field below is optional in odyssey.json: a project that leaves one out
+  shows the placeholder instead. To fill a page in, copy the field into that
+  project's entry in odyssey.json and replace the text.
+
+  Files live in public/assets/odyssey/<season end year>/, e.g. 2015/16 -> public/assets/odyssey/2016/.
+  Every path in odyssey.json (src, model, drawing) is relative to public/assets/odyssey.
+
+  Figures are { "caption": "...", "src": "2016/team.jpg", "ar": "4/3" }.
+  Without "src" a dashed placeholder box is shown.
+  "ar" is the box's aspect ratio (only used for placeholders, real images keep their own).
+
+  Fields in odyssey.json:
+    id, role ("member" | "coach"), season, title, problem, category, division,
+    worldFinals (true | false), accent (colour for the hologram and timeline),
+    lede, cost_limit, score, placement, team, coaches, keyPhoto,
+    vehicles     list of the season's vehicles (usually 1, up to 3); the Technical tab switches between them.
+                 Each vehicle (every field optional, missing ones use VEHICLE_PLACEHOLDER below):
+                   name       the vehicle's own name
+                   model      path to an .stl file, e.g. "2016/pojazd.stl" (missing = placeholder vehicle, null = no 3D view)
+                   modelUp    which axis of the .stl points up: "z" (default, most CAD exports), "y" or "x"
+                   spec       [["Label", "value"], ...] rows next to the 3D view
+                   specNote   small note under the spec rows
+                   drawing    { "src": "2016/drawing.pdf", "caption": "..." } (.png, .jpg, .svg or .pdf; null = no drawing section)
+                   photo      { "src": "2016/vehicle.jpg", "caption": "..." } photo of the real vehicle (optional).
+                              Shown in place of the 3D view when model is null, otherwise below the drawing.
+    buildLog     shared by all vehicles,
+    video        YouTube embed URL,
+    performanceSpec, script, scriptNotes, rehearsalPhoto, costumes,
+    trip         World Finals: location, dates, placement, distance, days.
+                 No placeholder: without "trip" the World Finals tab says "coming soon".
+*/
+
+// Defaults for each entry in a project's "vehicles" list
+export const VEHICLE_PLACEHOLDER = {
+    model: null,
+    modelUp: "z",
+    spec: [
+        ["Dimensions", "2200 × 1320 mm"],
+        ["Distance to travel", "— m"],
+        ["Drive", "—"],
+        ["Power", "—"],
+        ["Frame", "—"],
+        ["CAD", "—"],
+    ],
+    specNote: null,
+    drawing: { src: "drawing-placeholder.png" },
+    photo: null,
+};
+
+const PLACEHOLDERS = {
+    lede: "One or two sentences on the problem and your team's answer to it. What did the vehicle have to do, and what story did the performance tell?",
+    cost_limit: "— $", 
+    score: "—",
+    placement: "—",
+    team: ["Member A", "Member B", "Member C", "Member D", "Member E", "Member F", "Member G"],
+    coaches: ["Coach 1", "Coach 2"],
+    keyPhoto: { caption: "", ar: "4/3" },
+
+    vehicles: [{}],   // one placeholder vehicle
+
+
+    buildLog: [
+        {
+            month: "Sep", week: "Week 01", title: "Reading the problem",
+            text: "What the long-term problem asked for, the limits in the rulebook (size, budget, materials) and how the team interpreted them. Include the first sketches and the ideas you threw away.",
+            figures: [{ caption: "Whiteboard session" }, { caption: "First concept sketch" }],
+        },
+        {
+            month: "Nov", week: "Week 09", title: "First prototype",
+            text: "The first version that actually moved. What it was made of, what broke, and what you learned from it. A short note on the CAD work: what you modelled before cutting anything.",
+            figures: [{ caption: "Chassis on the bench" }, { caption: "CAD screenshot" }, { caption: "Drive test" }],
+        },
+        {
+            month: "Jan", week: "Week 18", title: "Testing and redesign",
+            text: "Runs on the real course, measurements, and the changes they forced. Good place for a before/after pair and a table of test results.",
+            figures: [{ caption: "Before" }, { caption: "After" } ],
+        },
+        {
+            month: "Mar", week: "Week 26", title: "Competition build",
+            text: "The final vehicle as it went to the competition: weight, finish, how it was transported and set up within the time limit.",
+            figures: [{ caption: "Final vehicle" }, { caption: "Packed for transport" }],
+        },
+    ],
+
+    video: null,
+    performanceSpec: [
+        ["Time limit", "8:00"],
+        ["Incl.", "Setup"],
+        ["Cast", "—"],
+        ["Venue", "—"],
+        ["Style score", "—"],
+    ],
+
+    // type: "scene" (heading, optional num), "action", "character", "paren", "line"
+    script: [
+        { type: "scene", text: "1. [Location] — [Time of day]", num: "1." },
+        { type: "action", text: "Lights up. The vehicle sits centre stage under a sheet. [Stage direction describing who is where.]" },
+        { type: "character", text: "Narrator" },
+        { type: "line", text: "[Opening line that sets up the problem the team has to solve.]" },
+        { type: "character", text: "Character A" },
+        { type: "paren", text: "(stepping forward)" },
+        { type: "line", text: "[Line of dialogue.]" },
+        { type: "action", text: "The sheet is pulled away. The vehicle drives to the first mark. [Note any cue the team used for timing.]" },
+    ],
+    scriptNotes: [
+        "Use this column for the story behind the script: where the idea came from, how the plot tied into the problem's required elements, and what changed between rehearsals and the final run.",
+    ],
+    rehearsalPhoto: { caption: "Rehearsal", ar: "16/9" },
+
+    costumes: [
+        { caption: "Sketch · character A" }, { caption: "Build · character A" },
+        { caption: "Sketch · character B" }, { caption: "Build · character B" },
+        { caption: "Backdrop design" }, { caption: "Backdrop painted" },
+        { caption: "Prop" }, { caption: "Full cast on stage" },
+    ],
+};
+
+// Project entry with every missing field filled from the placeholders
+export const withPlaceholders = (project) => {
+    const vehicles = project.vehicles && project.vehicles.length > 0 ? project.vehicles : PLACEHOLDERS.vehicles;
+    return {
+        ...PLACEHOLDERS,
+        ...project,
+        vehicles: vehicles.map((vehicle, i) => ({
+            ...VEHICLE_PLACEHOLDER,
+            name: `Vehicle ${String(i + 1).padStart(2, "0")}`,
+            ...vehicle,
+        })),
+    };
+};
+
+export default PLACEHOLDERS;
