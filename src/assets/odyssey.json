@@ -4,81 +4,313 @@
         "role": "member",
         "season": "2015/16",
         "title": "No Cycle Recycle",
+        "lede": "Teams will build, ride on, and drive a no-cycle, recycling vehicle. It will pick up discarded items, adapt them in some way, and then deliver them to places to be re-used. The vehicle must travel without pedaling for propulsion. In addition, the driver will have an assistant worker riding on the vehicle that will help process the trash items being repurposed. They will make an unplanned stop along the way to perform a random act of kindness.",
+        "keyPhoto": { "src": "2016/keyphoto.jpg" },
+
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "II",
+        "cost_limit": "145 $",
+        "score": "344.71",
+        "placement": "1",
         "worldFinals": true,
         "accent": "#8fd3c9",
-        "lede": "Teams will build, ride on, and drive a no-cycle, recycling vehicle. It will pick up discarded items, adapt them in some way, and then deliver them to places to be re-used. The vehicle must travel without pedaling for propulsion. In addition, the driver will have an assistant worker riding on the vehicle that will help process the trash items being repurposed. They will make an unplanned stop along the way to perform a random act of kindness.",
+        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Wiktor", "Marek"],
+        "coaches": ["Dorota", "Rafał", "Paweł"],
         "vehicles": [
             {
                 "name": "P.O.J.A.Z.D",
-                "model": "2016/pojazd.stl",
+                "model": "2016/pojazd_3dmodel.stl",
                 "modelUp": "z",
+                "drawing": { "src": "2016/pojazd_drawing.png" },
+                "photo": { "src": "2016/pojazd_photo.jpg", "caption": "" },
                 "spec": [
-                    ["Dimensions", "— × — cm"],
-                    ["Distance to travel", "— m"],
+                    ["Dimensions", "103 × 137 cm"],
+                    ["Max Dimensions", "150 × 150 cm"],
+                    ["Weight", "25-30 kg"],
+                    ["Distance to travel", "25-30 m"],
                     ["Drive", "2x 12V Wiper Motors"]
-                ],
-                "drawing": { "src": "2016/pojazd.png" }
+                ]
             }
         ],
-        "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Wiktor", "Marek"],
-        "coaches": ["Dorota", "Rafał", "Paweł"],
-        "cost_limit": "145 $"
+
+        "video": "https://www.youtube.com/embed/iLdecBjFxds?si=8L0sXzT811JQUP8C",
+        "performanceSpec": [
+            ["Time limit", "8:00"],
+            ["Long Term RAW", "162"],
+            ["Style RAW", "31"],
+            ["Spontaneous", "54"]
+        ],
+
+        "script": [
+            { "type": "scene", "text": "Intro" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "DAMB Pictures presents, in 3D, no dambbing!" },
+            { "type": "line", "text": "Starring: " },
+            { "type": "line", "text": "Treblezone - Friderick Mopin, Giaccomo Cleani-Pucini, Ignasia Powderevsky." },
+            { "type": "line", "text": "Basszone - Robert Shaman, John Sebastian Bach  and my assistant, Johannes Drums" },
+            { "type": "line", "text": "Aka a Pack of Wolves gang Amadeus Mozart." },
+            { "type": "line", "text": "And me, Maurice Rebel." },
+            { "type": "scene", "text": "Treblezone" },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "This won ‘t mix classicly," },
+            { "type": "line", "text": "we need music obviously." },
+            { "type": "scene", "text": "Basszone" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Upon you let the curse be cast," },
+            { "type": "line", "text": "the earth will wolf you down in a blast." },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "I can’t believe that this piece of trash," },
+            { "type": "character", "text": "Drums" },
+            { "type": "line", "text": "Managed to cause the earth to crash." },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "The wheel of fortune, let it turn, see how much we’re gonna earn." },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "<VEHICLE’S TRAVEL>" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Once a curse from Basses world," },
+            { "type": "line", "text": "was the end of all accord," },
+            { "type": "line", "text": "won its round," },
+            { "type": "line", "text": "shook the ground," },
+            { "type": "line", "text": "here won’t even help Great Lord." },
+            { "type": "scene", "text": "Treblezone" },
+            { "type": "character", "text": "Cleani-Pucini" },
+            { "type": "line", "text": "Here’s the wheel i’m gonna clean," },
+            { "type": "line", "text": "to the dirt i will be mean!" },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "My way with Rebel is to release him from hell." },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "Revolt and rebellion!" },
+            { "type": "line", "text": "This talisman set me free," },
+            { "type": "line", "text": "Put an end to my slavery!" },
+            { "type": "line", "text": "Treblezone let’s uprise!" },
+            { "type": "line", "text": "What there is to unravel on the stave," },
+            { "type": "line", "text": "it's the last step to rebellion, it's the only way." },
+            { "type": "line", "text": "Revolt…" },
+            { "type": "character", "text": "All" },
+            { "type": "line", "text": "And Rebellion!!!" },
+            { "type": "action", "text": "" },
+            { "type": "line", "text": "Rebel" },
+            { "type": "line", "text": "What a cheapline!" },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "<VEHICLE’S TRAVEL>" },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "Broken mic from Trebellion," },
+            { "type": "line", "text": "won’t cause another rebellion." },
+            { "type": "line", "text": "Enfolded with air," },
+            { "type": "line", "text": "It is brought where" },
+            { "type": "line", "text": "It will be one in a million." },
+            { "type": "scene", "text": "Basszone" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "GutenBack! The entire pack is back." },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Rebel is carrying the ball, oh boy!" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "There will be cheers, there will be joy!" },
+            { "type": "line", "text": "If you fix the amplifier, you will save us all." },
+            { "type": "character", "text": "Drums" },
+            { "type": "line", "text": "We didn’t drop the ball," },
+            { "type": "character", "text": "Mouris Rebel" },
+            { "type": "line", "text": "Once a microphone, turned into a knob, gave us a new tone." },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "No notes," },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "Nobody decodes," },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "Old wastepaper, see you later!" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "The wheel of fortune, let it turn, see how much we’re gonna learn." },
+            { "type": "scene", "text": "", "num": "" },
+            { "type": "action", "text": "<VEHICLE’S TRAVEL>" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "Blank, sheet of paper," },
+            { "type": "line", "text": "now, the new world shaper," },
+            { "type": "line", "text": "Tabula rasa," },
+            { "type": "line", "text": "The zone of bass is not its place." },
+            { "type": "line", "text": "In Treblezone it might be worthier." },
+            { "type": "scene", "text": "<UNPLANNED STOP, RANDOM ACT OF KINDNESS>", "num": "" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "So you think you can dance." },
+            { "type": "character", "text": "Mopin" },
+            { "type": "line", "text": "♫ Na na na na ♫" },
+            { "type": "character", "text": "Shaman" },
+            { "type": "line", "text": "When the skirt is worn," },
+            { "type": "line", "text": "the new talent is born." },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "What was discarded in the Basszone," },
+            { "type": "line", "text": "here became the cornerstone." },
+            { "type": "scene", "text": "The X note", "num": "" },
+            { "type": "action", "text": "The X note" },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "x note" },
+            { "type": "character", "text": "All" },
+            { "type": "line", "text": "The X Note" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "We, the Mozart Wolfgang's hounds" },
+            { "type": "line", "text": "now declare the war of sounds!" },
+            { "type": "scene", "text": "<WAR OF SOUNDS>", "num": "" },
+            { "type": "character", "text": "Ignasia" },
+            { "type": "line", "text": "x note" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "The mighty X Note united two zones." },
+            { "type": "line", "text": "The mission drove us to this land, here…" },
+            { "type": "character", "text": "Bach" },
+            { "type": "line", "text": "BACH" },
+            { "type": "character", "text": "Rebel" },
+            { "type": "line", "text": "…is our symphonic end." },
+            { "type": "scene", "text": "TIIIIMEE", "num": "" }
+
+        ],
+        "scriptNotes": [
+            "The story is set in two musical worlds: cheerful, fast-talking Treblezone, land of high tones and a cleaning mania, and dark, slow Basszone, land of low tones and home to the wolf gang \"Amadeus Mozart\".",
+            "Maurice Rebel travels between them, turning what one world threw away into something the other needs. In the end the X Note blends the high and low voices into one, and the two worlds are united."
+        ],
+        "rehearsalPhoto": { "src": "2016/script_photo.jpg" }
+
+
     },
     {
         "id": 2,
         "role": "member",
         "season": "2016/17",
         "title": "Catch Us If You Can",
+        "lede": "This is your Odyssey, should you choose to accept it… Your team will design, build, and run vehicles from a multi-level Parking Garage to a secret meeting place without being stopped. Vehicles will travel different routes to reach the same destination. During their Odyssey, the vehicles will do something that prevents them from being followed. The performance will include the reason for the meeting, someone that wants to prevent the meeting, a simulation of a scene taking place inside a vehicle as it travels, and a soundtrack to accompany the vehicles’ travel.",
+        "keyPhoto": { "src": "2017/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "145 $",
         "worldFinals": false,
         "accent": "#c9b3ff",
-        "lede": "This is your Odyssey, should you choose to accept it… Your team will design, build, and run vehicles from a multi-level Parking Garage to a secret meeting place without being stopped. Vehicles will travel different routes to reach the same destination. During their Odyssey, the vehicles will do something that prevents them from being followed. The performance will include the reason for the meeting, someone that wants to prevent the meeting, a simulation of a scene taking place inside a vehicle as it travels, and a soundtrack to accompany the vehicles’ travel.",
         "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marek"],
         "coaches": ["Dorota", "Wojtek", "Paweł"],
         "vehicles": [
             {
                 "name": "Robercik",
+                "model": "2017/robert_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/robert_photo.png", "caption": "" },
                 "spec": [
-                    ["Dimensions", "— × — cm"],
-                    ["Distance to travel", "— m"],
-                    ["Drive", "12x Servo motors"]
+                    ["Max Dimensions", "60 × 60 cm"],
+                    ["Distance to travel", "5-6 m"],
+                    ["Drive", "9x Servo motors"]
                 ]
             },
             {
                 "name": "Przekładnia",
+                "model": "2017/przekladnia_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/przekladnia_photo.jpg", "caption": "" },
                 "spec": [
-                    ["Dimensions", "— × — cm"],
-                    ["Distance to travel", "— m"],
+                    ["Max Dimensions", "60 × 60 cm"],
+                    ["Distance to travel", "5-6 m"],
                     ["Drive", "DC Motor, Planetary Gearbox"]
                 ]
             },
             {
                 "name": "Robal",
+                "model": "2017/robal_3dmodel.stl",
+                "drawing": null,
+                "photo": { "src": "2017/robal_photo.png", "caption": "" },
                 "spec": [
-                    ["Dimensions", "— × — cm"],
-                    ["Distance to travel", "— m"],
+                    ["Max Dimensions", "60 × 60 cm"],
+                    ["Distance to travel", "4-5 m"],
                     ["Drive", "Linear Actuator"]
                 ]
             }
         ],
-        "cost_limit": "145 $"
+
+        "script": [
+            { "type": "scene", "text": "SCENA 1", "num": "1" },
+            { "type": "action", "text": "Na scenę wchodzi żebrak wraz z podświadomością. Inne lęki schowane za posągami. W tle bicie zegara." },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Moje lęki... one są jak demony. Zawsze obecne, zawsze gdzieś w moim cieniu... Muszę je poskromić, stłamić, zdusić aby zyskać kontrolę nad własnym umysłem" },
+            { "type": "action", "text": "Zza posągów wyłania się pierwszy lęk" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Lęk przed przemijaniem..." },
+            { "type": "action", "text": "Drugi:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Socjofobia..." },
+            { "type": "action", "text": "Trzeci:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Lęk przed wyśledzeniem!" },
+            { "type": "action", "text": "At that point you should already know what's in here" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Lęk wysokości!" },
+            { "type": "action", "text": "Żebrak upada, wszystkie lęki przybijają go do ziemi. Po chwili jednak udaje mu się uwolnić i po kolei odtrąca poszczególne fobie. Staje wyprostowany, rzuca swój czarny płaszcz na stojący obok zegar i władczym tonem nakazuje:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Śruba, wkręt, myk, pyk! *pstryk*" },
+            { "type": "action", "text": "Zaczyna się przechadzać między mechanikami" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Haha! Udało się! Pracują dla mnie! Dopóki będą mi posłuszni jestem wszechmogący!" },
+            { "type": "action", "text": "Przechodzi na stronę i w zamyśleniu bełkocze swoją filozofię. Za plecami lęki podburzone przez podświadomość naradzają się. Do uszu żebraka dociera brak dźwięków pracy. Odwraca się. Lęki momentalnie wracają do wykonywania powierzonych im zadań. Żebrak znów się zamyśla." },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Czuję..., że coś jest nie tak... Argh! Muszę to sprawdzić!" },
+            { "type": "action", "text": "Chowa się za posągami" },
+
+            { "type": "scene", "text": "SCENA 2", "num": "2" },
+            { "type": "action", "text": "Wszystkie lęki zgromadzone przy studni" },
+            { "type": "character", "text": "Anonimowa postać" },
+            { "type": "line", "text": "Krąży legenda, że gdy wrzucimy coś cennego do studni, ona pomoże nam osiągnąć cel. A więc musimy oddać część swojej duszy i zmienić swoją formę, aby powrócić tam, skąd pochodzimy. Nasz pan musi zrozumieć, że nie może nami pomiatać. Powinniśmy żyć w zgodzie i harmonii!" },
+            { "type": "action", "text": "(Marek wystawia metalową skrzynię/ tunel). Oczko oddaje do studni część siebie. Wyrusza pierwszy pojazd: pająk (AKA Robercik). Żebrak w swojej pelerynie śledzi go, namierza za pomocą zegara. Gdy wreszcie zauważa spidera krzyczy:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "NIE!!!" },
+            { "type": "action", "text": "Rzuca się w kierunku maszyny. Przebiega przed nim podświadomość, zgrabnie wymijając zegar. Żebrak jednak uderza głową w tarczę.. Odbija się od niej i z impetem uderza o posadzkę. Wstaje, chce dalej gonić pojazd, ale dziewczyna kieruje jego myśli już na zupełnie inne tory." },
+            
+            { "type": "scene", "text": "SCENA 3", "num": "3" },
+            { "type": "action", "text": "Na scenie pojawia się lęk wysokości. Przelatuje koło bohatera, który próbuje przywołać go do porządku:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Zaczekaj, stój! Chodź tu! Arhg! Śruba, wkręt, myk, pyk!" },
+            { "type": "action", "text": "Skrzydlata postać ma polecenia szefa głęboko w nosie i tylko wygrywa na kazoo:" },
+            { "type": "character", "text": "Lęk wysokości" },
+            { "type": "line", "text": "Tru tu tu tu tuu tuuu!" },
+            { "type": "action", "text": "Odlatuje. Żebrak z  założonym płaszczem, pełen oburzenia zrywa się za nim do biegu." },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Ty mały, bezczelny..." },
+            { "type": "action", "text": "Nagle jego uwagę odwraca jakiś ruch po jego lewej. Nie widzi studni i postaci zgromadzonych wokół niej, lecz dostrzega tam drugi pojazd; brzydkiego, słodkiego robaka. Próbuje go złapać, ale nie może. Coś odciąga jego ręce. Przy trzeciej próbie dostrzega, że to podświadomość nie dopuszcza go do gąsienicy. Przerzuca ją przez scenę i buduje ścianę, odgradzając ją od świata. Murując:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Nie będziesz mną dyrygować!!!" },
+            { "type": "action", "text": "Kiedy kończy i więzi podświadomość z zaciekawieniem spogląda na jadącą maszynę. Nagle na ścianie za robakiem pojawia się gigantyczny cień. Żebrak z krzykiem przerażenia rzuca się na podłagę, zrywając z pleców pelerynę i zakrywając się nią, \"z podkulonym ogonem\" spełza ze sceny. W tym samym czasie lęki używając zegara jako taranu rozbijają klatkę podświadomości i uwalniają ją." },
+            
+            { "type": "scene", "text": "SCENA 4", "num": "4" },
+            { "type": "action", "text": "Obrót posągów. Na scenie Anonimowa Postać. Pojawia się Socjofobia. Podchodzi do studni i wrzucając do niej cząstkę siebie wyje:" },
+            { "type": "character", "text": "Socjofobia" },
+            { "type": "line", "text": "Ugh A hahyyyy! Wracam do ciebie!" },
+            { "type": "action", "text": "Wyrusza ostatni z pojazdów; przekładniopodobny. Na scenę wpadają Podświadomość i Oczko. Wraz z Socjofobią odgrywają scenkę w pojeździe (gwiazdy). Zza posągów wychyla głowę Żebrak. Wyskakuje na scenę i zamachując się na podróżniczki krzyczy:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Ha! Mam was!" },
+            { "type": "action", "text": "Nagle czas staje w miejscu, Żebrak zamiera w dynamicznej pozie. Jedynie lęki wewnątrz pojazdu nie zatrzymują się. Rozbawione uciekają Żebrakowi. " },
+            { "type": "character", "text": "Lęki w pojeździe" },
+            { "type": "line", "text": "Trzy czte...ry!" },
+            { "type": "action", "text": "Wciskają przycisk. Czas wraca z powrotem do normy, Żebrak rozcina dłonią powietrze i upada. Posągi wybuchają, a głazy spadają na niego. Obalony ucieka ze sceny." },
+
+            { "type": "scene", "text": "SCENA 5", "num": "5" },
+            { "type": "action", "text": "Lęki zbierają się przed posągami. Tworzą las. Żebrak przechodzi przez niego przybity. Bez władzy, bez peleryny, bez imperium. Po przebiciu się przez gąszcz rąk i nóg staje w zamyśleniu i uniesieniu:" },
+            { "type": "character", "text": "Żebrak" },
+            { "type": "line", "text": "Udało mi się przedostać przez las moich własnych lęków i... zrozumiałem. Zrozumiałem, że przez cały ten czas były one częścią mnie. Chciałem z nimi walczyć, pozbyć się ich. Niech pójdą stąd precz, odejdą! Ale teraz widzę, że nie można tak po prostu pozbyć się swoich fobii. One są, żyją w nas, istnieją. Każdy je posiada, każdy z nas próbuje ukryć je przed światem. Ale właściwie... po co? Przecież nie można być idealnym. Nie można żyć bez lęków. Gdy zwalczymy jedne, przyjdą następne... Jedyne rozwiązanie to nauczyć się z nimi żyć... w jedności." },
+            { "type": "action", "text": "Wchodzi w ludzką rzeźbę utworzoną z lęków. Struktura zasklepia się, a Żebrak jednoczy się z fobiami. " },
+            { "type": "character", "text": "Wszyscy" },
+            { "type": "line", "text": "To już najwyższy CZAS!" },
+            
+            { "type": "scene", "text": "D END", "num": "" }
+        ]
+
     },
     {
         "id": 3,
         "role": "member",
         "season": "2017/18",
         "title": "Triathlon Travels",
+        "lede": "On your mark… get… set… go! In this problem, teams will ride on and drive original vehicles in an Odyssey-style triathlon. They will try to score in “curling,” hit the right targets when “jousting,” and “run track” by navigating a course in two directions. Between these events, the team will entertain the audience and the vehicle will change appearance. All of the action will take place in a team-created performance that features the vehicles’ triathlon travels, a commentator, and a coach.",
+        "keyPhoto": { "src": "2018/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "- $",
         "worldFinals": true,
         "accent": "#ffb38a",
-        "lede": "On your mark… get… set… go! In this problem, teams will ride on and drive original vehicles in an Odyssey-style triathlon. They will try to score in “curling,” hit the right targets when “jousting,” and “run track” by navigating a course in two directions. Between these events, the team will entertain the audience and the vehicle will change appearance. All of the action will take place in a team-created performance that features the vehicles’ triathlon travels, a commentator, and a coach.",
         "team": ["Kinga", "Ada", "Hanna", "Przemek", "Julian", "Marcel", "Marek"],
         "coaches": ["Dorota", "Julia", "Szymon", "Paweł"],
         "vehicles": [
@@ -90,14 +322,15 @@
                     ["Drive", "4x4, 12V Wiper Motors"]
                 ]
             }
-        ],
-        "cost_limit": "- $"
+        ]
     },
     {
         "id": 4,
         "role": "member",
         "season": "2018/19",
         "title": "OMER to the Rescue, Again",
+        "keyPhoto": { "src": "2019/keyphoto.jpg" },
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
@@ -131,12 +364,14 @@
         "role": "member",
         "season": "2021/22",
         "title": "Escape vroOM",
+        "lede": "Odyssey teams take their problem-solving skills inside a box as they create a performance that includes one or more team-created vehicles that will help a group of characters escape an unusual room. The vehicle will travel to areas within the room and complete tasks. Each time it completes a task it will release a “clue” that the group will use in the next area to release the next clue, and so on. When the vehicle performs the final task, it will reveal a final clue that allows the group to escape the room and they discover the mystery behind the room!",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "IV",
+        "cost_limit": "- $",
         "worldFinals": true,
         "accent": "#e8e28a",
-        "lede": "Odyssey teams take their problem-solving skills inside a box as they create a performance that includes one or more team-created vehicles that will help a group of characters escape an unusual room. The vehicle will travel to areas within the room and complete tasks. Each time it completes a task it will release a “clue” that the group will use in the next area to release the next clue, and so on. When the vehicle performs the final task, it will reveal a final clue that allows the group to escape the room and they discover the mystery behind the room!",
         "team": ["Kinga", "Ada", "Przemek", "Julian", "Marek"],
         "coaches": ["Dorota", "Paweł"],
         "vehicles": [
@@ -164,20 +399,21 @@
                     ["Drive", "DC Motor"]
                 ]
             }
-        ],
-        "cost_limit": "- $"
+        ]
     },
     {
         "id": 6,
         "role": "coach",
         "season": "2023/24",
         "title": "Drive-In Movie",
+        "lede": "OM teams get the best seat in the house as they visit a drive-in and even become part of the movie being played! In this problem, teams will design, build, and run a vehicle with a team-created rider that travels to a drive-in theater. In the performance, the movie takes place all around the vehicle when suddenly a team-created special-effect occurs on the vehicle that makes it seem to become part of the action! It will include a lead actor character along with all the fun that comes with this nostalgic outdoor movie experience.",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "II",
+        "cost_limit": "160 $",
         "worldFinals": true,
         "accent": "#ff9fb4",
-        "lede": "OM teams get the best seat in the house as they visit a drive-in and even become part of the movie being played! In this problem, teams will design, build, and run a vehicle with a team-created rider that travels to a drive-in theater. In the performance, the movie takes place all around the vehicle when suddenly a team-created special-effect occurs on the vehicle that makes it seem to become part of the action! It will include a lead actor character along with all the fun that comes with this nostalgic outdoor movie experience.",
         "team": ["Zosia", "Zuzia", "Ania", "Jasiu", "Igor", "Jakub", "Jeremi"],
         "coaches": ["Dorota", "Marek", "Paweł"],
         "vehicles": [
@@ -189,20 +425,21 @@
                     ["Drive", "2x DC Motors"]
                 ]
             }
-        ],
-        "cost_limit": "160 $"
+        ]
     },
     {
         "id": 7,
         "role": "coach",
         "season": "2024/25",
         "title": "The OM-Mazing Race",
+        "lede": "Ready, set, go! In this problem teams will design, build, and operate an all-terrain vehicle that transports riders on a race for a prize. The performance will include a race to three original, team-created destinations and each leg of the race will include an obstacle that the rider and vehicle must overcome. The performance will include a host that narrates the action and it will conclude with the realization that the prize for finishing the race was not as exciting as the Odyssey they took along the way.",
+        
         "problem": "Problem 1",
         "category": "Vehicle",
         "division": "III",
+        "cost_limit": "160 $",
         "worldFinals": true,
         "accent": "#a8e6a1",
-        "lede": "Ready, set, go! In this problem teams will design, build, and operate an all-terrain vehicle that transports riders on a race for a prize. The performance will include a race to three original, team-created destinations and each leg of the race will include an obstacle that the rider and vehicle must overcome. The performance will include a host that narrates the action and it will conclude with the realization that the prize for finishing the race was not as exciting as the Odyssey they took along the way.",
         "team": ["Zosia", "Mila", "Ash", "Janek", "Igor", "Jakub", "Konrad"],
         "coaches": ["Dorota", "Marek", "Paweł"],
         "vehicles": [
@@ -214,7 +451,6 @@
                     ["Drive", "Hydraulic Linear Actuator"]
                 ]
             }
-        ],
-        "cost_limit": "160 $"
+        ]
     }
 ]

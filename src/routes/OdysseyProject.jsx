@@ -66,15 +66,23 @@ const TechnicalPanel = ({ project }) => {
     const vehicles = project.vehicles;
     const vehicle = vehicles[Math.min(active, vehicles.length - 1)];
     const several = vehicles.length > 1;
+    // null in odyssey.json hides that part ("model": null, "drawing": null)
+    const hasModel = vehicle.model !== null;
+    const hasDrawing = Boolean(vehicle.drawing && vehicle.drawing.src);
+    const hasPhoto = Boolean(vehicle.photo && vehicle.photo.src);
 
     return (
         <section className="panel" id="pn-tech" role="tabpanel" aria-labelledby="tab-tech">
             <SectionHeading title={several ? "Vehicles" : "Vehicle"} note="3D model" />
             {several && <VehicleTabs vehicles={vehicles} active={active} onSelect={setActive} />}
             <div className="holo-row">
-                <Suspense fallback={<div className="viewer"><div className="v-msg mono">Loading 3D view…</div></div>}>
-                    <HoloViewer accent={project.accent} model={vehicle.model} modelUp={vehicle.modelUp} />
-                </Suspense>
+                {hasModel ? (
+                    <Suspense fallback={<div className="viewer"><div className="v-msg mono">Loading 3D view…</div></div>}>
+                        <HoloViewer accent={project.accent} model={vehicle.model} modelUp={vehicle.modelUp} />
+                    </Suspense>
+                ) : hasPhoto && (
+                    <Figure figure={vehicle.photo} />
+                )}
                 <div className="vehicle-info">
                     <div className="vehicle-name">
                         {several && <span className="mono dim">V / {pad(active + 1, 2)}</span>}
@@ -84,8 +92,20 @@ const TechnicalPanel = ({ project }) => {
                 </div>
             </div>
 
-            <SectionHeading title="Drawings" note={several ? vehicle.name : "Technical Drawing"} />
-            <Drawing drawing={vehicle.drawing} />
+            {hasDrawing && (
+                <>
+                    <SectionHeading title="Drawings" note={several ? vehicle.name : "Technical Drawing"} />
+                    <Drawing drawing={vehicle.drawing} />
+                </>
+            )}
+
+            {/* with a 3D model, the photo goes here instead of next to the specs */}
+            {hasModel && hasPhoto && (
+                <>
+                    <SectionHeading title="Photo" note={several ? vehicle.name : "The real vehicle"} />
+                    <Figure figure={vehicle.photo} />
+                </>
+            )}
 
             <SectionHeading title="Build log" note="From brief to competition" />
             <div className="log">
@@ -170,16 +190,25 @@ const WorldFinalsPanel = ({ project }) => {
     }
 
     const { trip } = project;
+    if (!trip) {
+        return (
+            <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
+                <p className="wf-none mono dim">World Finals trip log coming soon.</p>
+            </section>
+        );
+    }
+
+    const days = trip.days || [];
     return (
         <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
             <div className="wf-strip mono dim">
-                <div>Location<strong>{trip.location}</strong></div>
-                <div>Dates<strong>{trip.dates}</strong></div>
-                <div>Placement<strong>{trip.placement}</strong></div>
-                <div>Distance<strong>{trip.distance}</strong></div>
+                <div>Location<strong>{trip.location || "—"}</strong></div>
+                <div>Dates<strong>{trip.dates || "—"}</strong></div>
+                <div>Placement<strong>{trip.placement || "—"}</strong></div>
+                <div>Distance<strong>{trip.distance || "—"}</strong></div>
             </div>
             <div className="days">
-                {trip.days.map((day, i) => (
+                {days.map((day, i) => (
                     <article className={`day${day.highlight ? " hl" : ""}`} key={i}>
                         <span className="mono dim">{day.label}</span>
                         <h4>{day.title}</h4>

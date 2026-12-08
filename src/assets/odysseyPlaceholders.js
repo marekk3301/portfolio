@@ -19,15 +19,18 @@
     vehicles     list of the season's vehicles (usually 1, up to 3); the Technical tab switches between them.
                  Each vehicle (every field optional, missing ones use VEHICLE_PLACEHOLDER below):
                    name       the vehicle's own name
-                   model      path to an .stl file, e.g. "2016/pojazd.stl" (missing = placeholder vehicle)
+                   model      path to an .stl file, e.g. "2016/pojazd.stl" (missing = placeholder vehicle, null = no 3D view)
                    modelUp    which axis of the .stl points up: "z" (default, most CAD exports), "y" or "x"
                    spec       [["Label", "value"], ...] rows next to the 3D view
                    specNote   small note under the spec rows
-                   drawing    { "src": "2016/drawing.pdf", "caption": "..." } (.png, .jpg, .svg or .pdf)
+                   drawing    { "src": "2016/drawing.pdf", "caption": "..." } (.png, .jpg, .svg or .pdf; null = no drawing section)
+                   photo      { "src": "2016/vehicle.jpg", "caption": "..." } photo of the real vehicle (optional).
+                              Shown in place of the 3D view when model is null, otherwise below the drawing.
     buildLog     shared by all vehicles,
     video        YouTube embed URL,
     performanceSpec, script, scriptNotes, rehearsalPhoto, costumes,
-    trip         World Finals: location, dates, placement, distance, days
+    trip         World Finals: location, dates, placement, distance, days.
+                 No placeholder: without "trip" the World Finals tab says "coming soon".
 */
 
 // Defaults for each entry in a project's "vehicles" list
@@ -44,6 +47,7 @@ export const VEHICLE_PLACEHOLDER = {
     ],
     specNote: null,
     drawing: { src: "drawing-placeholder.png" },
+    photo: null,
 };
 
 const PLACEHOLDERS = {
@@ -99,13 +103,7 @@ const PLACEHOLDERS = {
         { type: "character", text: "Character A" },
         { type: "paren", text: "(stepping forward)" },
         { type: "line", text: "[Line of dialogue.]" },
-        { type: "character", text: "Character B" },
-        { type: "line", text: "[Reply. This is where the vehicle's first task is introduced.]" },
         { type: "action", text: "The sheet is pulled away. The vehicle drives to the first mark. [Note any cue the team used for timing.]" },
-        { type: "scene", text: "2. [Location]", num: "2." },
-        { type: "action", text: "[Scene change. How the set was rearranged and by whom.]" },
-        { type: "character", text: "Narrator" },
-        { type: "line", text: "[Line of dialogue.]" },
     ],
     scriptNotes: [
         "Use this column for the story behind the script: where the idea came from, how the plot tied into the problem's required elements, and what changed between rehearsals and the final run.",
@@ -118,35 +116,6 @@ const PLACEHOLDERS = {
         { caption: "Backdrop design" }, { caption: "Backdrop painted" },
         { caption: "Prop" }, { caption: "Full cast on stage" },
     ],
-
-    trip: {
-        location: "City, State",
-        dates: "May —",
-        placement: "— / —",
-        distance: "— km",
-        days: [
-            {
-                label: "Day 00", title: "Travel",
-                text: "Packing the vehicle and set for the flight, getting through the airport with oversized cases, arrival.",
-                figures: [{ caption: "Cases at the airport" }, { caption: "First look at campus" }, { caption: "Team on arrival" }],
-            },
-            {
-                label: "Day 01", title: "Opening ceremony",
-                text: "Pin trading, meeting teams from other countries, the parade.",
-                figures: [{ caption: "Opening ceremony" }, { caption: "Pin trading" }, { caption: "Our delegation" }],
-            },
-            {
-                label: "Day 02", title: "Competition", highlight: true,
-                text: "Setup, the eight minutes on stage, the spontaneous problem. What went right and what didn't.",
-                figures: [{ caption: "On stage" }, { caption: "Spontaneous room" }, { caption: "After the run" }],
-            },
-            {
-                label: "Day 03", title: "Results",
-                text: "Awards, final placement, and the trip home.",
-                figures: [{ caption: "Awards" }, { caption: "Scoreboard" }, { caption: "Last day" }],
-            },
-        ],
-    },
 };
 
 // Project entry with every missing field filled from the placeholders
@@ -160,7 +129,6 @@ export const withPlaceholders = (project) => {
             name: `Vehicle ${String(i + 1).padStart(2, "0")}`,
             ...vehicle,
         })),
-        trip: { ...PLACEHOLDERS.trip, ...(project.trip || {}) },
     };
 };
 
