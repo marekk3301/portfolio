@@ -49,15 +49,15 @@ const ProjectPage = ({ hackathon }) => {
         <>
             <header className={`pj-hero${hasMedia ? "" : " pj-hero--solo"}`}>
                 <div>
-                    <div className="pj-kicker mono dim">
-                        {event.logo && (
-                            <span className="event-logo"><img src={eventLogoUrl(event.logo)} alt="" /></span>
-                        )}
-                        <span>{event.name}</span>
-                    </div>
+                    {event.logo && (
+                        <div className="pj-kicker">
+                            <span className="event-logo"><img src={eventLogoUrl(event.logo)} alt={event.name} /></span>
+                        </div>
+                    )}
                     <h1 className="pj-title">{hackathon.name}</h1>
                     <p className="pj-lede">{hackathon.description}</p>
                     <dl className="facts mono">
+                        <div className="facts-wide"><dt>Event</dt><dd>{event.name}</dd></div>
                         <div><dt>Location</dt><dd>{event.location}</dd></div>
                         <div><dt>Date</dt><dd>{event.date.replaceAll("-", ".")}</dd></div>
                         <div><dt>Duration</dt><dd>{event.duration}h</dd></div>
@@ -125,18 +125,18 @@ const HackathonProject = () => {
         <div className="idx sub hk" data-theme={theme}>
             <div className="wrap">
                 <Topbar
-                    back="/"
+                    back="/hackathons"
                     backLabel="Back to hackathon projects"
                     crumbs={[
-                        { label: "Index", to: "/main" },
-                        { label: "Hackathon projects", to: "/" },
+                        { label: "Index", to: "/" },
+                        { label: "Hackathon projects", to: "/hackathons" },
                         { label: hackathon ? pad(hackathon.id, 2) : id },
                     ]}
                 />
                 {hackathon ? (
                     <ProjectPage hackathon={hackathon} />
                 ) : (
-                    <p className="mono dim">Project {id} not found. <Link to="/">Back to the list</Link></p>
+                    <p className="mono dim">Project {id} not found. <Link to="/hackathons">Back to the list</Link></p>
                 )}
             </div>
         </div>

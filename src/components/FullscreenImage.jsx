@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import LoadingImage from './LoadingImage';
 
 const FullscreenImage = ({ image, onClose }) => {
   useEffect(() => {
@@ -14,7 +15,7 @@ const FullscreenImage = ({ image, onClose }) => {
 
   return (
     <div className="lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label="Photo">
-      <img src={image} alt="" />
+      <LoadingImage key={image} src={image} />
     </div>
   );
 };

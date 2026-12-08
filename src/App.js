@@ -23,9 +23,9 @@ function App() {
     return (
       <div className="App">
         <Routes>
-           <Route path='/' element={<HackathonProjectList />} />
+           <Route path='/' element={<Landing />} />
+           <Route path='/hackathons' element={<HackathonProjectList />} />
            <Route path='/project/:id' element={<HackathonProject />} />
-           <Route path='/main' element={<Landing />} />
            <Route path='/odyssey' element={<OdysseyList />} />
            <Route path='/odyssey/:id' element={<OdysseyProject />} />
            <Route path='/craft' element={<CraftHackathon />} />

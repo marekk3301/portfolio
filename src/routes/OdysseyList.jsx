@@ -46,9 +46,9 @@ const OdysseyList = () => {
         <div className="idx sub ootm" data-theme={theme}>
             <div className="wrap">
                 <Topbar
-                    back="/main"
+                    back="/"
                     backLabel="Back to index"
-                    crumbs={[{ label: "Index", to: "/main" }, { label: "Odyssey of the Mind" }]}
+                    crumbs={[{ label: "Index", to: "/" }, { label: "Odyssey of the Mind" }]}
                 />
 
                 <header className="ot-head">

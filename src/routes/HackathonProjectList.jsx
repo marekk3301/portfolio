@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 
+import Topbar from '../components/Topbar';
 import useIndexTheme from '../components/useIndexTheme';
+import usePageTitle from '../components/usePageTitle';
 
 import "../css/Index.css"
 import "../css/HackathonProjectList.css"
@@ -10,6 +12,8 @@ import { hackathonIconUrl } from '../assetPaths';
 
 const HackathonProjectList = () => {
     const [theme] = useIndexTheme();
+
+    usePageTitle("Hackathon projects");
 
     const projectList = hackathons
       .filter((hackathon) => hackathon.id)
@@ -23,6 +27,15 @@ const HackathonProjectList = () => {
 
     return (
       <div className="idx hk-list" data-theme={theme}>
+        <div className="list__head">
+          <div className="wrap">
+            <Topbar
+              back="/"
+              backLabel="Back to index"
+              crumbs={[{ label: "Index", to: "/" }, { label: "Hackathon projects" }]}
+            />
+          </div>
+        </div>
         <div className="list__container">
           <div className="list__mask">
             <div className="project__list">

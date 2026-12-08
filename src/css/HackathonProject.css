@@ -9,6 +9,9 @@
 .hk .event-logo { display: inline-grid; place-items: center; height: 44px; padding: 8px 12px; background: var(--screen); }
 .hk .event-logo img { display: block; width: auto; height: auto; max-height: 28px; max-width: 150px; }
 
+/* event name gets a full row: names can be long, and the logo above usually is just the name */
+.hk .facts .facts-wide { grid-column: 1 / -1; }
+
 /* awards in the facts list; they link to the certificate when there is one */
 .hk .facts .awards { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px 6px; }
 .hk .award { display: grid; place-items: center; }

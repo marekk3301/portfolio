@@ -290,7 +290,7 @@ const OdysseyProject = () => {
                     back="/odyssey"
                     backLabel="Back to Odyssey list"
                     crumbs={[
-                        { label: "Index", to: "/main" },
+                        { label: "Index", to: "/" },
                         { label: "Odyssey of the Mind", to: "/odyssey" },
                         { label: project ? pad(project.id, 2) : id },
                     ]}

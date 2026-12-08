@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import FullscreenImage from './FullscreenImage';
+import LoadingImage from './LoadingImage';
 import { galleryImages } from '../assets/galleries';
 
 const Frame = () => (
@@ -38,7 +39,7 @@ const Gallery = ({ gallery }) => {
                         aria-label={`Open photo ${index + 1} of ${imageList.length}`}
                     >
                         <Frame />
-                        <img src={image} alt="" loading="lazy" />
+                        <LoadingImage src={image} loading="lazy" />
                     </button>
                 ))}
             </div>

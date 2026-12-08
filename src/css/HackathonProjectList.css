@@ -1,3 +1,17 @@
+/* Esc + breadcrumbs float over the centred icon grid, using the same padding and
+   1040px .wrap column as the other sub-pages (see .sub in Index.css) */
+.hk-list { position: relative; }
+.hk-list .list__head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.hk-list .list__head .wrap { max-width: 1040px; margin: 0 auto; }
+.hk-list .topbar { margin: 0; }
+
 .list__container {
     display: flex;
     justify-content: center;

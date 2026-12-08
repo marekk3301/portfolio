@@ -36,6 +36,10 @@
   -webkit-font-smoothing: antialiased;
   transition: background .4s ease, color .4s ease;
 }
+/* Always reserve the scrollbar's space, so centred columns sit in the same place
+   on pages that scroll and pages that don't (e.g. Esc on the hackathon list vs a project) */
+html:has(.idx) { scrollbar-gutter: stable; }
+
 .idx[data-theme="light"] { --bg: #b5bac0; --fg: #090b0d; --dim: #4c535b; --line: #979da5; color-scheme: light; }
 
 .idx * { box-sizing: border-box; }
@@ -70,6 +74,18 @@
 
 .idx .fill-on .fill { background-size: 100% 100%; color: var(--bg); }
 
+/* loading spinner (LoadingImage): centred in the nearest positioned parent, which sits on a dark screen in both themes */
+.idx .spinner {
+  position: absolute; top: 50%; left: 50%;
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border: 1.5px solid rgba(223, 230, 234, .18); border-top-color: var(--screen-fg); border-radius: 50%;
+  animation: idx-spin .8s linear infinite;
+  pointer-events: none;
+}
+@keyframes idx-spin { to { transform: rotate(360deg); } }
+.idx .img-load { opacity: 0; transition: opacity .4s ease; }
+.idx .img-load.is-loaded { opacity: 1; }
+
 /* theme switch */
 .idx .seg { display: inline-flex; border: 1px solid var(--fg); }
 .idx .seg button { background: none; border: 0; padding: 7px 10px; cursor: pointer; }
@@ -81,17 +97,17 @@
 }
 .sub .wrap { max-width: 1040px; margin: 0 auto; }
 
-.sub .topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
-.sub .esc {
+.idx .topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+.idx .esc {
   display: inline-grid; place-items: center; width: 46px; height: 40px;
   border: 1.5px solid var(--fg); border-bottom-width: 4px; border-radius: 7px;
   font-family: var(--font-mono); font-size: 12px;
   transition: transform .15s, border-bottom-width .15s;
 }
-.sub .esc:hover { transform: translateY(1px); }
-.sub .esc:active { transform: translateY(3px); border-bottom-width: 1.5px; }
-.sub .crumbs { display: flex; flex-wrap: wrap; gap: 8px; }
-.sub .crumbs a:hover { color: var(--fg); }
+.idx .esc:hover { transform: translateY(1px); }
+.idx .esc:active { transform: translateY(3px); border-bottom-width: 1.5px; }
+.idx .crumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.idx .crumbs a:hover { color: var(--fg); }
 
 /* colour swatch */
 .sub .sw { display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--c); vertical-align: 0; }

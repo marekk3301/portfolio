@@ -16,11 +16,11 @@ const CONFIG = {
     name: ["Marek", "Kudła"],
     roles: ["Maker", "Engineer", "Programmer", "Educator"],
     sections: [
-        // area: grid placement, count: number shown on the tile
-        { area: "hack",  title: "Hackathon projects",  to: "/",          unit: "entries", count: hackathons.filter((h) => h.id).length },
-        { area: "odys",  title: "Odyssey of the Mind", to: "/odyssey",   unit: "entries", count: odyssey.length },
-        { area: "other", title: "Other projects",      to: "/projects",  unit: "entries", count: 23 },
-        { area: "tools", title: "Tools & skills",      to: "/skilltree", unit: "items",   count: 31 },
+        // area: grid placement; count: number shown on the tile; disabled: shown but not clickable yet (no count)
+        { area: "hack",  title: "Hackathon projects",  to: "/hackathons", unit: "projects", count: hackathons.filter((h) => h.id).length },
+        { area: "odys",  title: "Odyssey of the Mind", to: "/odyssey",    unit: "seasons", count: odyssey.length },
+        { area: "other", title: "Other projects",      to: "/projects",  disabled: true },
+        { area: "tools", title: "Tools & skills",      to: "/skilltree", disabled: true },
     ],
 };
 
@@ -84,7 +84,7 @@ const Landing = () => {
         <div className="idx landing" data-theme={theme}>
             <main className="cross">
                 <section className="cell meta" aria-label="About">
-                    <div className="mono dim">Index / personal archive</div>
+                    <div className="mono dim">Index / </div>
                     <h1 className="name">
                         {CONFIG.name[0]}<br />{CONFIG.name[1]}
                     </h1>
@@ -93,7 +93,12 @@ const Landing = () => {
                     </ul>
                 </section>
 
-                {CONFIG.sections.map((section, i) => (
+                {CONFIG.sections.map((section, i) => section.disabled ? (
+                    <div key={section.area} className={`cell arm arm--off arm-${section.area}`} aria-disabled="true">
+                        <div className="arm-status mono dim">Coming soon</div>
+                        <div className="arm-title">{section.title}</div>
+                    </div>
+                ) : (
                     <Link key={section.area} className={`cell arm arm-${section.area}`} to={section.to}>
                         <Pixels seed={i + 7} />
                         <Frame />
