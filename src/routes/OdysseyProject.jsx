@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import Topbar from '../components/Topbar';
 import Figure from '../components/odyssey/Figure';
@@ -12,6 +12,7 @@ import "../css/Odyssey.css"
 
 import projects from '../assets/odyssey.json';
 import { withPlaceholders } from '../assets/odysseyPlaceholders';
+import { editTripUrl, photoUrl, signInUrl, useTrip } from '../privateServer';
 
 // three.js is only downloaded when a project page with the hologram is opened
 const HoloViewer = lazy(() => import('../components/odyssey/HoloViewer'));
@@ -180,25 +181,33 @@ const ArtisticPanel = ({ project }) => (
 );
 
 /* ---------------- World Finals ---------------- */
-const WorldFinalsPanel = ({ project }) => {
-    if (!project.worldFinals) {
+// The trip log is private: it comes from the Workshop server after Google sign-in
+const TRIP_MESSAGES = {
+    loading: "Loading…",
+    signin: "The trip log is private. Sign in with a Google account that has access.",
+    denied: "This account has no access to the World Finals trip logs.",
+    empty: "World Finals trip log coming soon.",
+    offline: "The trip log is unavailable right now. Please try again later.",
+};
+
+const TripLog = ({ project }) => {
+    const { status, trip } = useTrip(project.id);
+
+    if (status !== "ready") {
         return (
             <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
-                <p className="wf-none mono dim">The team did not qualify for World Finals this season.</p>
+                <div className="wf-none mono dim" role="status">
+                    <p>{TRIP_MESSAGES[status]}</p>
+                    {(status === "signin" || status === "denied") && (
+                        <a className="wf-signin" href={signInUrl(project.id)}>
+                            {status === "signin" ? "Sign in with Google" : "Use another account"}
+                        </a>
+                    )}
+                </div>
             </section>
         );
     }
 
-    const { trip } = project;
-    if (!trip) {
-        return (
-            <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
-                <p className="wf-none mono dim">World Finals trip log coming soon.</p>
-            </section>
-        );
-    }
-
-    const days = trip.days || [];
     return (
         <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
             <div className="wf-strip mono dim">
@@ -208,21 +217,36 @@ const WorldFinalsPanel = ({ project }) => {
                 <div>Distance<strong>{trip.distance || "—"}</strong></div>
             </div>
             <div className="days">
-                {days.map((day, i) => (
+                {trip.days.map((day, i) => (
                     <article className={`day${day.highlight ? " hl" : ""}`} key={i}>
                         <span className="mono dim">{day.label}</span>
                         <h4>{day.title}</h4>
-                        <p>{day.text}</p>
-                        {day.figures && day.figures.length > 0 && (
+                        <p className="wf-text">{day.text}</p>
+                        {day.photos.length > 0 && (
                             <div className="figs">
-                                {day.figures.map((fig, j) => <Figure key={j} figure={fig} ar={j === 0 ? "16/10" : "4/5"} />)}
+                                {day.photos.map((photo) => (
+                                    <Figure key={photo.id} figure={{ url: photoUrl(photo.id), caption: photo.caption }} />
+                                ))}
                             </div>
                         )}
                     </article>
                 ))}
             </div>
+            <p className="wf-edit mono dim"><a href={editTripUrl(project.id)}>Open in Workshop</a></p>
         </section>
     );
+};
+
+const WorldFinalsPanel = ({ project }) => {
+    if (!project.worldFinals) {
+        return (
+            <section className="panel" id="pn-wf" role="tabpanel" aria-labelledby="tab-wf">
+                <p className="wf-none mono dim">The team did not qualify for World Finals this season.</p>
+            </section>
+        );
+    }
+
+    return <TripLog project={project} />;
 };
 
 const CHAPTERS = [
@@ -232,7 +256,8 @@ const CHAPTERS = [
 ];
 
 const ProjectPage = ({ project }) => {
-    const [tab, setTab] = useState("tech");
+    const [params] = useSearchParams(); // ?tab=wf after signing in
+    const [tab, setTab] = useState(() => (CHAPTERS.some((c) => c.key === params.get("tab")) ? params.get("tab") : "tech"));
     const ActivePanel = CHAPTERS.find((c) => c.key === tab).Panel;
 
     return (

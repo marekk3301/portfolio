@@ -56,6 +56,7 @@
   transition: transform .6s var(--ease), font-weight .6s var(--ease), letter-spacing .6s var(--ease);
 }
 .landing .arm-unit { margin-top: 10px; }
+.landing .arm-unit:first-child { margin-top: 0; }
 .landing .arm-title {
   align-self: flex-start;
   font-size: max(15px, calc(var(--cell) * .062));
@@ -93,20 +94,6 @@
 .landing .arm:hover .fill, .landing .arm:focus-visible .fill { background-size: 100% 100%; color: var(--bg); }
 .landing .arm:hover .arm-count, .landing .arm:focus-visible .arm-count { transform: translateY(-4px); font-weight: 420; letter-spacing: -.035em; }
 .landing .arm:focus-visible { outline: none; }
-
-/* disabled arms: sections that aren't built yet. Hatched, dashed outline, no hover. */
-.landing .arm--off {
-  justify-content: space-between;
-  border: 1px dashed var(--line);
-  background: repeating-linear-gradient(-45deg, transparent 0 9px, var(--line) 9px 10px);
-  color: var(--dim);
-  cursor: not-allowed;
-  user-select: none;
-}
-.landing .arm--off .arm-title,
-.landing .arm--off .arm-status { background: var(--bg); }
-.landing .arm--off .arm-title { font-weight: 400; }
-.landing .arm--off .arm-status { align-self: flex-start; padding: 3px 6px; margin: -3px -6px; }
 
 /* ---------- core (reserved) ---------- */
 .landing .core { grid-area: core; display: grid; place-items: center; }
@@ -150,7 +137,6 @@
   .landing .arm-count { font-size: 64px; }
   .landing .arm-title { align-self: flex-end; font-size: 17px; }
   .landing .arm-body { text-align: right; }
-  .landing .arm--off .arm-status { align-self: flex-start; }
   .landing .core { height: 160px; }
   .landing .core::before { inset: 0; }
   .landing .tag { padding-top: 16px; }

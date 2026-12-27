@@ -28,9 +28,10 @@
                               Shown in place of the 3D view when model is null, otherwise below the drawing.
     buildLog     shared by all vehicles,
     video        YouTube embed URL,
-    performanceSpec, script, scriptNotes, rehearsalPhoto, costumes,
-    trip         World Finals: location, dates, placement, distance, days.
-                 No placeholder: without "trip" the World Finals tab says "coming soon".
+    performanceSpec, script, scriptNotes, rehearsalPhoto, costumes.
+
+  World Finals trip logs are private, so they are not in this repo. They are written in the Workshop app
+  (World Finals section) and shown here after Google sign-in, see src/privateServer.js.
 */
 
 // Defaults for each entry in a project's "vehicles" list

@@ -9,6 +9,7 @@ import "../css/Landing.css"
 
 import hackathons from '../assets/hackathons.json';
 import odyssey from '../assets/odyssey.json';
+import { WORKSHOP_URL } from '../privateServer';
 // ArUco DICT_4X4_50: inner 4×4 bits per id, 1 = white (exported from OpenCV)
 import arucoDict from '../assets/aruco_4x4_50.json';
 
@@ -16,11 +17,11 @@ const CONFIG = {
     name: ["Marek", "Kudła"],
     roles: ["Maker", "Engineer", "Programmer", "Educator"],
     sections: [
-        // area: grid placement; count: number shown on the tile; disabled: shown but not clickable yet (no count)
+        // area: grid placement; count: number shown on the tile; href: section on the private server (Google sign-in, no count)
         { area: "hack",  title: "Hackathon projects",  to: "/hackathons", unit: "projects", count: hackathons.filter((h) => h.id).length },
         { area: "odys",  title: "Odyssey of the Mind", to: "/odyssey",    unit: "seasons", count: odyssey.length },
-        { area: "other", title: "Other projects",      to: "/projects",  disabled: true },
-        { area: "tools", title: "Tools & skills",      to: "/skilltree", disabled: true },
+        { area: "other", title: "Other projects",      href: `${WORKSHOP_URL}/#projects` },
+        { area: "tools", title: "Tools",               href: `${WORKSHOP_URL}/` },
     ],
 };
 
@@ -93,11 +94,15 @@ const Landing = () => {
                     </ul>
                 </section>
 
-                {CONFIG.sections.map((section, i) => section.disabled ? (
-                    <div key={section.area} className={`cell arm arm--off arm-${section.area}`} aria-disabled="true">
-                        <div className="arm-status mono dim">Coming soon</div>
-                        <div className="arm-title">{section.title}</div>
-                    </div>
+                {CONFIG.sections.map((section, i) => section.href ? (
+                    <a key={section.area} className={`cell arm arm-${section.area}`} href={section.href}>
+                        <Pixels seed={i + 7} />
+                        <Frame />
+                        <div className="arm-body">
+                            <div className="arm-unit mono dim">Private<br />Google sign-in</div>
+                        </div>
+                        <div className="arm-title fill">{section.title}</div>
+                    </a>
                 ) : (
                     <Link key={section.area} className={`cell arm arm-${section.area}`} to={section.to}>
                         <Pixels seed={i + 7} />
