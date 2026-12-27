@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // The Workshop app on the home server. It keeps everything that is behind Google sign-in:
-// Tools, Other projects and the World Finals trip logs. Nothing private belongs in this repo.
+// Tools, private projects and the World Finals trip logs. Nothing private belongs in this repo.
 export const WORKSHOP_URL = process.env.REACT_APP_WORKSHOP_URL || "https://workshop.marekk3301.pl";
 
 export const photoUrl = (id) => `${WORKSHOP_URL}/api/photos/${id}`;

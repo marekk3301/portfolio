@@ -213,15 +213,15 @@ const TripLog = ({ project }) => {
             <div className="wf-strip mono dim">
                 <div>Location<strong>{trip.location || "—"}</strong></div>
                 <div>Dates<strong>{trip.dates || "—"}</strong></div>
-                <div>Placement<strong>{trip.placement || "—"}</strong></div>
                 <div>Distance<strong>{trip.distance || "—"}</strong></div>
             </div>
             <div className="days">
+                {/* free sections, not necessarily days */}
                 {trip.days.map((day, i) => (
                     <article className={`day${day.highlight ? " hl" : ""}`} key={i}>
-                        <span className="mono dim">{day.label}</span>
-                        <h4>{day.title}</h4>
-                        <p className="wf-text">{day.text}</p>
+                        {day.label && <span className="mono dim">{day.label}</span>}
+                        {day.title && <h4>{day.title}</h4>}
+                        {day.text && <p className="wf-text">{day.text}</p>}
                         {day.photos.length > 0 && (
                             <div className="figs">
                                 {day.photos.map((photo) => (
@@ -232,7 +232,7 @@ const TripLog = ({ project }) => {
                     </article>
                 ))}
             </div>
-            <p className="wf-edit mono dim"><a href={editTripUrl(project.id)}>Open in Workshop</a></p>
+            {trip.canEdit && <p className="wf-edit mono dim"><a href={editTripUrl(project.id)}>Edit in Workshop</a></p>}
         </section>
     );
 };

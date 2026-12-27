@@ -122,7 +122,7 @@
 .ootm .wf-text { white-space: pre-line; }
 .ootm .wf-edit { margin-top: 44px; }
 .ootm .wf-edit a { color: inherit; }
-.ootm .wf-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--line); }
+.ootm .wf-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--line); }
 .ootm .wf-strip div { padding: 18px 16px 18px 0; display: grid; gap: 8px; }
 .ootm .wf-strip strong { font-family: var(--font-display); font-weight: 300; font-size: 28px; letter-spacing: -.03em; line-height: 1.1; color: var(--fg); text-transform: none; }
 .ootm .days { position: relative; display: grid; gap: 56px; padding-left: 40px; margin-top: 44px; }
