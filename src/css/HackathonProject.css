@@ -46,11 +46,22 @@
 .hk .shot:hover .frame i, .hk .shot:focus-visible .frame i { width: 10%; height: 10%; }
 .hk .shot:focus-visible { outline: none; }
 
-/* fullscreen photo: click or Esc closes it */
-.hk .lightbox { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: rgba(3, 4, 5, .94); cursor: zoom-out; }
+/* fullscreen photo: click or Esc closes it; arrows, arrow keys or a swipe change it */
+.hk .lightbox { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: rgba(3, 4, 5, .94); cursor: zoom-out; outline: none; }
 .hk .lightbox img { display: block; width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px); }
+.hk .lightbox-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); background: rgba(3, 4, 5, .7); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+.hk .lightbox-nav--prev { left: 16px; }
+.hk .lightbox-nav--next { right: 16px; }
+.hk .lightbox-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.hk .lightbox-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .hk .lightbox-nav:hover { background: #fff; color: #030405; } }
+.hk .lightbox-n { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 4px 10px; background: rgba(3, 4, 5, .7); color: #fff; }
 
 @media (max-width: 860px) {
   .hk .link-t { font-size: 16px; }
   .hk .gallery { gap: 10px; }
+  /* below the photo, within reach of the thumb */
+  .hk .lightbox img { max-width: 100vw; max-height: calc(100vh - 168px); max-height: calc(100dvh - 168px); }
+  .hk .lightbox-nav { top: auto; bottom: 20px; margin: 0; }
+  .hk .lightbox-n { bottom: 34px; }
 }

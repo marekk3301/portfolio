@@ -23,6 +23,11 @@ const Gallery = ({ gallery }) => {
         navigate(location.pathname, { state: { fullscreenImage: image } });
     };
 
+    // Replaces the entry, so Back still closes the photo after going through several
+    const changeImage = (image) => {
+        navigate(location.pathname, { replace: true, state: { fullscreenImage: image } });
+    };
+
     const closeImage = () => {
         navigate(-1);
     };
@@ -43,7 +48,7 @@ const Gallery = ({ gallery }) => {
                     </button>
                 ))}
             </div>
-            {fullscreenImage && <FullscreenImage image={fullscreenImage} onClose={closeImage} />}
+            {fullscreenImage && <FullscreenImage images={imageList} image={fullscreenImage} onChange={changeImage} onClose={closeImage} />}
         </>
     );
 };
