@@ -17,10 +17,10 @@ const CONFIG = {
     name: ["Marek", "Kudła"],
     roles: ["Maker", "Engineer", "Programmer", "Educator"],
     sections: [
-        // area: grid placement; count: number shown on the tile; href + note: section on the Workshop server, no count
+        // area: grid placement; count: number shown on the tile; href: section on the Workshop server, no count; note: small text instead of the count
         { area: "hack",  title: "Hackathon projects",  to: "/hackathons", unit: "projects", count: hackathons.filter((h) => h.id).length },
         { area: "odys",  title: "Odyssey of the Mind", to: "/odyssey",    unit: "seasons", count: odyssey.length },
-        { area: "other", title: "Other projects",      href: `${WORKSHOP_URL}/#projects`, note: ["Made in", "the workshop"] },
+        { area: "other", title: "Other projects",      href: `${WORKSHOP_URL}/#projects` },
         { area: "tools", title: "Tools",               href: `${WORKSHOP_URL}/`, note: ["Private", "Google sign-in"] },
     ],
 };
@@ -99,7 +99,7 @@ const Landing = () => {
                         <Pixels seed={i + 7} />
                         <Frame />
                         <div className="arm-body">
-                            <div className="arm-unit mono dim">{section.note[0]}<br />{section.note[1]}</div>
+                            {section.note && <div className="arm-unit mono dim">{section.note[0]}<br />{section.note[1]}</div>}
                         </div>
                         <div className="arm-title fill">{section.title}</div>
                     </a>

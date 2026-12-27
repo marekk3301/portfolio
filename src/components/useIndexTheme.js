@@ -23,6 +23,10 @@ const useIndexTheme = () => {
         try {
             localStorage.setItem(THEME_KEY, theme);
         } catch (e) {}
+        // Also a cookie for the whole domain, so Workshop (workshop.marekk3301.pl) opens in the same theme
+        const { hostname, protocol } = window.location;
+        const domain = /(^|\.)marekk3301\.pl$/.test(hostname) ? "; domain=marekk3301.pl" : "";
+        document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax${domain}${protocol === "https:" ? "; Secure" : ""}`;
     }, [theme]);
 
     return [theme, setTheme];
